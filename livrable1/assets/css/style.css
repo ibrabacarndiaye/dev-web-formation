@@ -1,0 +1,207 @@
+/* ------------------------- */
+/* Variables de thème */
+/* ------------------------- */
+:root {
+  --primary: #e63946;   /* Rouge */
+  --secondary: #1d3557; /* Bleu */
+  --light: #f8f9fa;
+  --dark: #0b132b;
+}
+
+/* ------------------------- */
+/* Accessibilité & focus */
+/* ------------------------- */
+a, button, input, select, textarea {
+  outline-color: var(--primary);
+}
+
+/* ------------------------- */
+/* Navbar / Marque */
+/* ------------------------- */
+.navbar-brand,
+.nav-marque {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================================
+   Page d’accueil (index.html)
+   ========================================================= */
+
+/* Hero (image d’accueil) */
+.hero {
+  position: relative;
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Overlay sombre pour lisibilité du texte */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.hero .content {
+  position: relative;
+  z-index: 1;
+  padding: 1rem;
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.hero .lead {
+  font-size: 1.15rem;
+  opacity: 0.95;
+}
+
+/* Badges doux sur fond image */
+.badge-soft {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  backdrop-filter: blur(4px);
+}
+
+/* Cartes catégories (images + hover) */
+.category-card img {
+  height: 180px;
+  object-fit: cover;
+  border-top-left-radius: .5rem;
+  border-top-right-radius: .5rem;
+}
+.category-card .card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.category-card .card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1.25rem 1.75rem rgba(0,0,0,.08);
+}
+
+/* Étapes (“Comment ça marche ?”) */
+.step {
+  background: #fff;
+  border-radius: .75rem;
+  padding: 1.25rem;
+  height: 100%;
+  border: 1px solid #eee;
+}
+.step .icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffe9ec;
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+/* Témoignages (si utilisé) */
+.testimonial {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: .75rem;
+  padding: 1.25rem;
+  height: 100%;
+}
+
+/* Footer */
+footer a {
+  color: #adb5bd;
+  text-decoration: none;
+}
+footer a:hover {
+  color: #fff;
+}
+
+/* =========================================================
+   Espace Client (view-user.html)
+   ========================================================= */
+
+/* Bandeau (mini hero) */
+.bandeau-client {
+  background: var(--dark);
+  color: #fff;
+  padding: 2.25rem 0;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.bandeau-client::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+}
+.bandeau-client .conteneur {
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge doux de section */
+.badge-doux {
+  background: rgba(230,57,70,.08);
+  color: var(--primary);
+  border: 1px solid rgba(230,57,70,.25);
+}
+
+/* Bloc formulaire (réservation / précommande) */
+.section-formulaire {
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: .75rem;
+  padding: 1.25rem;
+}
+
+/* Cartes menu (images + hover) */
+.grille-menu img {
+  height: 180px;
+  object-fit: cover;
+}
+.carte-menu {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.carte-menu:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 1rem 1.5rem rgba(0,0,0,.08);
+}
+
+/* =========================================================
+   Administration (view-admin.html)
+   ========================================================= */
+
+/* Badges de statut */
+.badge-statut { font-weight: 600; }
+.statut-confirmee { background: #d1e7dd; color: #0f5132; }
+.statut-attente  { background: #fff3cd; color: #664d03; }
+.statut-annulee  { background: #f8d7da; color: #842029; }
+
+/* Petites puces de couleur avant les badges */
+.puce { width: 8px; height: 8px; display: inline-block; border-radius: 50%; margin-right: .35rem; vertical-align: middle; }
+.puce-success { background: #198754; }
+.puce-warning { background: #ffc107; }
+.puce-danger  { background: #dc3545; }
+
+/* Tableau */
+.table thead th { white-space: nowrap; }
+.table-hover tbody tr:hover { background: #f9fafb; }
+
+/* Cartes KPI */
+.carte-kpi { border: 1px solid #eee; border-radius: .75rem; }
+.kpi-icone { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #f1f3f5; color: #495057; }
+
+/* Offcanvas filtres */
+.offcanvas-header { border-bottom: 1px solid #eee; }
+.offcanvas-footer { border-top: 1px solid #eee; }
