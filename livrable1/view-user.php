@@ -216,7 +216,7 @@
     <div class="row g-4 grille-menu">
       <div class="col-12 col-sm-6 col-lg-4">
         <div class="card h-100 shadow-sm carte-menu">
-          <img src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\burger2.jpg"
+          <img src="assets/img/burger2.jpg"
                class="card-img-top" alt="Burger Gourmet" loading="lazy">
           <div class="card-body">
             <h5 class="card-title">Burger Gourmet</h5>
@@ -230,7 +230,7 @@
 
       <div class="col-12 col-sm-6 col-lg-4">
         <div class="card h-100 shadow-sm carte-menu">
-          <img src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\salade.jpg"
+          <img src="assets/img/salade.jpg"
                class="card-img-top" alt="Salade César" loading="lazy">
           <div class="card-body">
             <h5 class="card-title">Salade César</h5>
@@ -244,7 +244,7 @@
 
       <div class="col-12 col-sm-6 col-lg-4">
         <div class="card h-100 shadow-sm carte-menu">
-          <img src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\tacos.jpg"
+          <img src="assets/img/tacos.jpg"
                class="card-img-top" alt="Tacos Spicy" loading="lazy">
           <div class="card-body">
             <h5 class="card-title">Tacos Spicy</h5>
@@ -319,223 +319,6 @@
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-  <script>
-    // ---------------------------
-    // Références & initialisation
-    // ---------------------------
-    const formReservation = document.getElementById('form-reservation');
-    const formPrecommande = document.getElementById('form-precommande');
-    const listePrecommande = document.getElementById('liste-precommande');
 
-    const toastConfirmation = new bootstrap.Toast(document.getElementById('toast-confirmation'), { delay: 2500 });
-    const toastPrecommandeAjoutee = new bootstrap.Toast(document.getElementById('toast-precommande-ajoutee'), { delay: 1500 });
-
-    const modalRecapEl = document.getElementById('modal-recapitulatif');
-    const modalRecap = new bootstrap.Modal(modalRecapEl);
-    const btnConfirmerEnvoi = document.getElementById('btn-confirmer-envoi');
-    const btnConfirmerLibelle = btnConfirmerEnvoi.querySelector('.libelle-bouton');
-    const btnConfirmerSpinner = btnConfirmerEnvoi.querySelector('.spinner-bouton');
-
-    // Champs récapitulatif
-    const recapNom = document.getElementById('recap-nom');
-    const recapContact = document.getElementById('recap-contact');
-    const recapDate = document.getElementById('recap-date');
-    const recapHeure = document.getElementById('recap-heure');
-    const recapPersonnes = document.getElementById('recap-personnes');
-    const recapNotes = document.getElementById('recap-notes');
-    const recapPrecommande = document.getElementById('recap-precommande');
-    const recapPrecommandeVide = document.getElementById('recap-precommande-vide');
-
-    // Champ formulaire
-    const champNomComplet = document.getElementById('champ-nom-complet');
-    const champContact = document.getElementById('champ-contact');
-    const champDate = document.getElementById('champ-date');
-    const champHeure = document.getElementById('champ-heure');
-    const champPersonnes = document.getElementById('champ-personnes');
-    const champNotes = document.getElementById('champ-notes');
-    const selectPlat = document.getElementById('select-plat');
-    const inputQuantite = document.getElementById('input-quantite');
-
-    // État temporaire entre formulaire et envoi
-    let reservationEnAttente = null;
-
-    // ---------------------------
-    // Validation & ouverture du récapitulatif
-    // ---------------------------
-    formReservation.addEventListener('submit', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-
-      // Active la validation native Bootstrap
-      formReservation.classList.add('was-validated');
-      if (!formReservation.checkValidity()) return;
-
-      // Prépare les données depuis les champs
-      const data = {
-        name: champNomComplet.value.trim(),
-        contact: champContact.value.trim(),
-        date: champDate.value,
-        time: champHeure.value,
-        people: champPersonnes.value,
-        notes: champNotes.value.trim(),
-        preorder: collecterPrecommande()
-      };
-      reservationEnAttente = data;
-
-      // Alimente la modale de récapitulatif
-      recapNom.textContent = data.name || '—';
-      recapContact.textContent = data.contact || '—';
-      recapDate.textContent = data.date || '—';
-      recapHeure.textContent = data.time || '—';
-      recapPersonnes.textContent = data.people || '—';
-      recapNotes.textContent = data.notes || '—';
-
-      recapPrecommande.innerHTML = '';
-      if (data.preorder.length === 0) {
-        recapPrecommande.classList.add('d-none');
-        recapPrecommandeVide.classList.remove('d-none');
-      } else {
-        recapPrecommande.classList.remove('d-none');
-        recapPrecommandeVide.classList.add('d-none');
-        data.preorder.forEach(item => {
-          const li = document.createElement('li');
-          li.className = 'list-group-item d-flex justify-content-between align-items-center';
-          li.innerHTML = `<span><i class="bi bi-dot text-primary"></i> ${item.dish}</span>
-                          <span class="badge text-bg-secondary">${item.qty}</span>`;
-          recapPrecommande.appendChild(li);
-        });
-      }
-
-      // Affiche la modale (envoi au clic sur "Confirmer l’envoi")
-      modalRecap.show();
-    });
-
-    // ---------------------------
-    // Confirmation d’envoi (depuis la modale)
-    // ---------------------------
-    btnConfirmerEnvoi.addEventListener('click', async () => {
-      if (!reservationEnAttente) return;
-
-      // UX : spinner pendant "l'envoi"
-      btnConfirmerEnvoi.disabled = true;
-      btnConfirmerLibelle.classList.add('d-none');
-      btnConfirmerSpinner.classList.remove('d-none');
-
-      try {
-        // à compléter pour la suite du projet(mes requêttes) :
-        // await fetch('/api/reservations', {
-        //   method: 'POST',
-        //   headers: { 'Content-Type': 'application/json' },
-        //   body: JSON.stringify(reservationEnAttente)
-        // });
-
-        // Délai de 9 secondes puis exécution
-        await new Promise(res => setTimeout(res, 900));
-
-        // Reset UI
-        formReservation.reset();
-        formReservation.classList.remove('was-validated');
-        listePrecommande.innerHTML = '';
-        reservationEnAttente = null;
-
-        // Ferme la modale et affiche un toast de succès
-        modalRecap.hide();
-        toastConfirmation.show();
-      } catch (err) {
-        alert("Une erreur s’est produite lors de l’envoi. Merci de réessayer.");
-      } finally {
-        // Restaure l'état du bouton
-        btnConfirmerEnvoi.disabled = false;
-        btnConfirmerLibelle.classList.remove('d-none');
-        btnConfirmerSpinner.classList.add('d-none');
-      }
-    });
-
-    // ---------------------------
-    // Gestion Précommande
-    // ---------------------------
-    // Ajout via le mini formulaire
-    formPrecommande.addEventListener('submit', (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      formPrecommande.classList.add('was-validated');
-      if (!formPrecommande.checkValidity()) return;
-
-      const plat = selectPlat.value;
-      const qte = Math.max(1, Number(inputQuantite.value || 1));
-      ajouterItemPrecommande(plat, qte);
-
-      // Reset quantité à 1 (gardant le plat sélectionné)
-      inputQuantite.value = 1;
-    });
-
-    // Ajout rapide depuis les cartes menu
-    document.querySelectorAll('.btn-ajouter-plat').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const plat = btn.getAttribute('data-plat');
-        ajouterItemPrecommande(plat, 1);
-      });
-    });
-
-    // Ajoute un élément à la liste (ou incrémente si existant)
-    function ajouterItemPrecommande(plat, qte) {
-      const existant = [...listePrecommande.querySelectorAll('li')].find(li => li.dataset.plat === plat);
-      if (existant) {
-        const badge = existant.querySelector('.badge-quantite');
-        const newQty = Number(badge.textContent) + qte;
-        badge.textContent = newQty;
-      } else {
-        const li = document.createElement('li');
-        li.className = 'list-group-item d-flex justify-content-between align-items-center';
-        li.dataset.plat = plat;
-        li.innerHTML = `
-          <span><i class="bi bi-dot text-primary"></i> ${plat}</span>
-          <span>
-            <span class="badge text-bg-secondary badge-quantite">${qte}</span>
-            <button class="btn btn-sm btn-outline-danger ms-2 btn-retirer-item" aria-label="Retirer ${plat}">
-              <i class="bi bi-x-lg"></i>
-            </button>
-          </span>`;
-        listePrecommande.appendChild(li);
-      }
-      toastPrecommandeAjoutee.show();
-    }
-
-    // Suppression d’un item de précommande
-    listePrecommande.addEventListener('click', (e) => {
-      const btn = e.target.closest('.btn-retirer-item');
-      if (!btn) return;
-      const li = btn.closest('li');
-      li.remove();
-    });
-
-    // Récupère la précommande sous forme de tableau [{dish, qty}, ...]
-    function collecterPrecommande() {
-      return [...listePrecommande.querySelectorAll('li')].map(li => ({
-        dish: li.dataset.plat,
-        qty: Number(li.querySelector('.badge-quantite').textContent)
-      }));
-    }
-
-    // ---------------------------
-    // Aides UX & validation contact
-    // ---------------------------
-    // Pré-remplir la date du jour et empêcher une date passée
-    const aujourdHui = new Date().toISOString().slice(0,10);
-    champDate.value = aujourdHui;
-    champDate.min = aujourdHui;
-
-    // Validation simple: email OU téléphone
-    champContact.addEventListener('blur', () => {
-      const v = champContact.value.trim();
-      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-      const phoneOk = /^[0-9+\-\s().]{7,}$/.test(v);
-      if (!emailOk && !phoneOk) {
-        champContact.setCustomValidity('Email ou téléphone invalide');
-      } else {
-        champContact.setCustomValidity('');
-      }
-    });
-  </script>
 </body>
 </html>

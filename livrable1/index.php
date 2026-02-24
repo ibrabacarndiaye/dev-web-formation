@@ -135,33 +135,7 @@
 
 <body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Navigation principale">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">EasyFood Reservation</a>
-
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-              aria-controls="mainNav" aria-expanded="false" aria-label="Basculer la navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-
-      <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <!-- Lien utilisateur mis en avant -->
-          <li class="nav-item me-lg-2">
-            <a href="view-user.html" class="btn btn-sm btn-light text-dark me-2">
-              <i class="bi bi-person"></i> Accès Utilisateur
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="view-admin.html" class="nav-link">
-              <i class="bi bi-speedometer2"></i> Administration
-            </a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+  <?php include __DIR__ . '/partials/_navbar.php'; ?>
 
   <!-- HERO / SECTION PRINCIPALE -->
   <header class="hero">
@@ -180,10 +154,10 @@
 
       <!-- Appels à l’action principaux -->
       <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
-        <a href="view-user.html" class="btn btn-danger btn-lg">
+        <a href="view-user.php" class="btn btn-danger btn-lg">
           <i class="bi bi-calendar-check"></i> Réserver une table
         </a>
-        <a href="view-user.html#precommande" class="btn btn-outline-light btn-lg">
+        <a href="view-user.php#precommande" class="btn btn-outline-light btn-lg">
           <i class="bi bi-bag-check"></i> Passer une précommande
         </a>
       </div>
@@ -248,8 +222,7 @@
         <!-- Carte 1 -->
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 shadow-sm">
-            <img
-              src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\pizza.jpg"
+            <img              
               src="assets/img/pizza.jpg"
               class="w-100"
               alt="Pizza napolitaine avec basilic et mozzarella"
@@ -269,7 +242,7 @@
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 shadow-sm">
             <img
-              src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\burger2.jpg"
+              src="assets/img/burger2.jpg"
               class="w-100"
               alt="Burger gourmet et frites croustillantes"
               loading="lazy"
@@ -288,7 +261,7 @@
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 shadow-sm">
             <img
-              src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\sushi.jpg"
+              src="assets/img/sushi.jpg"
               class="w-100"
               alt="Assortiment de sushis et sashimis frais"
               loading="lazy"
@@ -307,7 +280,7 @@
         <div class="col-12 col-sm-6 col-lg-3">
           <div class="card h-100 shadow-sm">
             <img
-              src="C:\Users\ibndiaye\OneDrive - osullivan-quebec.qc.ca\Automne 2025\Hiver 2026\Dev II\Projet-Fil-Rouge\assets\img\dessert.jpg"
+              src="assets/img/dessert.jpg"
               class="w-100"
               alt="Desserts variés: cheesecake, tarte, brownie"
               loading="lazy"
@@ -361,3 +334,6 @@
             <div class="icon mb-3"><i class="bi bi-geo-alt"></i></div>
             <h5 class="fw-semibold">3. Profitez</h5>
             <p class="mb-0 text-muted">Arrivez à l’heure : votre table et/ou vos plats vous attendent.</p>
+          <div>
+        <div>
+
