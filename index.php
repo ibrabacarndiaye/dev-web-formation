@@ -19,8 +19,8 @@
     href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
   />
 
-  <!-- Styles personnalisés -->
-  <style>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- <style>
     /* --------- Variables de thème --------- */
     :root {
       --primary: #e63946;  /* Rouge */
@@ -130,7 +130,7 @@
       text-decoration: none;
     }
     footer a:hover { color: #fff; }
-  </style>
+  </style> -->
 </head>
 
 <body>
@@ -305,7 +305,7 @@
   </section>
 
   <!-- COMMENT ÇA MARCHE -->
-  <section class="py-5 bg-light">
+  <section class="py-5 bg-light">    
     <div class="container">
       <div class="row g-4">
         <div class="col-12">
@@ -336,4 +336,6 @@
             <p class="mb-0 text-muted">Arrivez à l’heure : votre table et/ou vos plats vous attendent.</p>
           <div>
         <div>
-
+  </section>
+  <?php include __DIR__ . '/partials/_footer.php'; ?>
+</body>
