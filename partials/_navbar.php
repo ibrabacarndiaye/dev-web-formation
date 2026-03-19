@@ -1,7 +1,7 @@
     <nav id="nav-principale" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Navigation principale">
       <div class="container">
         <a class="navbar-brand nav-marque" href="index.php">EasyFood Reservation</a>
-        <span class="badge bg-warning text-dark ms-2">Administrateur</span>
+        <!-- <span class="badge bg-warning text-dark ms-2">Administrateur</span>  -->
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-contenu"
                 aria-controls="nav-contenu" aria-expanded="false" aria-label="Basculer la navigation">
@@ -15,6 +15,9 @@
             </li>
             <li class="nav-item">
               <a href="view-user.php" class="nav-link"><i class="bi bi-person"></i> Espace Client</a>
+            </li>
+            <li class="nav-item">
+              <a href="view-admin.php" class="nav-link"><i class="bi bi-person"></i> Admin</a>
             </li>
           </ul>
         </div>

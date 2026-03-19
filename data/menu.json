@@ -1,0 +1,167 @@
+[
+    {
+        "id": 1,
+        "name": "Pizza",
+        "category": "Pizzas",
+        "price": 12.9,
+        "image": "assets\/img\/pizza.jpg",
+        "description": "Brève description",
+        "active": true,
+        "created_at": "2026-03-17T15:21:02+01:00",
+        "updated_at": "2026-03-17T16:20:21+01:00"
+    },
+    {
+        "id": 2,
+        "name": "Burger Classique Gourmet",
+        "category": "Burgers",
+        "price": 14.9,
+        "image": "assets\/img\/burger2.jpg",
+        "description": "Steak de bœuf frais 150g, cheddar affiné, laitue croquante, tomates, sauce maison.",
+        "active": true,
+        "created_at": "2026-03-17T16:46:26+01:00",
+        "updated_at": "2026-03-17T16:46:26+01:00"
+    },
+    {
+        "id": 3,
+        "name": "Burger BBQ Crispy",
+        "category": "Burgers",
+        "price": 16.5,
+        "image": "assets\/img\/BurgerBBQCrispy.jpg",
+        "description": "Steak grillé, oignons caramélisés, cheddar fumé, bacon croustillant, sauce BBQ maison.",
+        "active": true,
+        "created_at": "2026-03-17T16:53:23+01:00",
+        "updated_at": "2026-03-17T16:53:23+01:00"
+    },
+    {
+        "id": 4,
+        "name": "Bacon Double Smash",
+        "category": "Burgers",
+        "price": 15.5,
+        "image": "assets\/img\/BaconDoubleSmash.jpg",
+        "description": "Deux steaks smash, double cheddar, cornichons, oignons, sauce secrète.",
+        "active": true,
+        "created_at": "2026-03-17T16:57:24+01:00",
+        "updated_at": "2026-03-17T16:58:29+01:00"
+    },
+    {
+        "id": 5,
+        "name": "Burger Bleu d’Auvergne",
+        "category": "Burgers",
+        "price": 17.9,
+        "image": "assets\/img\/BurgerBleuAuvergne.jpg",
+        "description": "Steak bœuf 150g, fromage bleu d’Auvergne, roquette, noix, miel.",
+        "active": true,
+        "created_at": "2026-03-17T17:01:36+01:00",
+        "updated_at": "2026-03-17T17:54:38+01:00"
+    },
+    {
+        "id": 6,
+        "name": "Pizza 4 Fromages Fondante",
+        "category": "Pizzas",
+        "price": 15.5,
+        "image": "assets\/img\/Pizza4FromagesFondante.jpg",
+        "description": "Mozzarella, gorgonzola, parmesan, emmental, base crème légère.",
+        "active": true,
+        "created_at": "2026-03-17T17:53:33+01:00",
+        "updated_at": "2026-03-17T17:55:10+01:00"
+    },
+    {
+        "id": 7,
+        "name": "Pizza Peperroni Royale",
+        "category": "Pizzas",
+        "price": 14.9,
+        "image": "assets\/img\/menu\/1773767119_PizzaPepperoniRoyale.jpg",
+        "description": "Sauce tomate maison, mozzarella, généreux pepperoni croustillant.",
+        "active": true,
+        "created_at": "2026-03-17T18:05:19+01:00",
+        "updated_at": "2026-03-17T18:05:19+01:00"
+    },
+    {
+        "id": 8,
+        "name": "Pizza Végétarienne Colorée",
+        "category": "Pizzas",
+        "price": 13.9,
+        "image": "assets\/img\/menu\/1773767196_PizzaVégétarienneColorée.jpg",
+        "description": "Poivrons, olives noires, champignons, tomates, mozzarella, origan.",
+        "active": true,
+        "created_at": "2026-03-17T18:06:36+01:00",
+        "updated_at": "2026-03-17T18:06:36+01:00"
+    },
+    {
+        "id": 9,
+        "name": "Salade Méditerranéenne",
+        "category": "Salades",
+        "price": 10.5,
+        "image": "assets\/img\/menu\/1773847797_SaladeMediterraneenne.jpg",
+        "description": "Tomates, concombre, olives noires, feta, oignons rouges, huile d’olive.",
+        "active": true,
+        "created_at": "2026-03-18T16:29:57+01:00",
+        "updated_at": "2026-03-18T16:29:57+01:00"
+    },
+    {
+        "id": 10,
+        "name": "Salade Quinoa & Avocat",
+        "category": "Salades",
+        "price": 12.9,
+        "image": "assets\/img\/menu\/1773847848_SaladeQuinoaAvocat.jpg",
+        "description": "Quinoa bio, avocat frais, pois chiches, tomates cerises, citron.",
+        "active": true,
+        "created_at": "2026-03-18T16:30:48+01:00",
+        "updated_at": "2026-03-18T16:30:48+01:00"
+    },
+    {
+        "id": 11,
+        "name": "Salade Saumon Fumé",
+        "category": "Salades",
+        "price": 13.9,
+        "image": "assets\/img\/menu\/1773847947_SaladeSaumonFumé.jpg",
+        "description": "Saumon fumé, roquette, câpres, crème citronnée, concombre.",
+        "active": true,
+        "created_at": "2026-03-18T16:32:27+01:00",
+        "updated_at": "2026-03-18T16:32:27+01:00"
+    },
+    {
+        "id": 12,
+        "name": "Salade César",
+        "category": "Salades",
+        "price": 10.9,
+        "image": "assets\/img\/menu\/1773848068_salade.jpg",
+        "description": "Laitue croquante, poulet grillé, parmesan, croûtons, sauce César maison.",
+        "active": true,
+        "created_at": "2026-03-18T16:34:28+01:00",
+        "updated_at": "2026-03-18T16:34:28+01:00"
+    },
+    {
+        "id": 13,
+        "name": "Tiramussi classique",
+        "category": "Desserts",
+        "price": 6.9,
+        "image": "assets\/img\/menu\/1773848288_TiramisuClassique.jpg",
+        "description": "Mascarpone crémeux, biscuit imbibé au café, cacao pur.",
+        "active": true,
+        "created_at": "2026-03-18T16:38:08+01:00",
+        "updated_at": "2026-03-18T16:38:08+01:00"
+    },
+    {
+        "id": 14,
+        "name": "Fondant au Chocolat Cœur Coulant",
+        "category": "Desserts",
+        "price": 6.5,
+        "image": "assets\/img\/menu\/1773848327_dessert.jpg",
+        "description": "Chocolat noir 70%, cœur coulant irrésistible.",
+        "active": true,
+        "created_at": "2026-03-18T16:38:47+01:00",
+        "updated_at": "2026-03-18T16:38:47+01:00"
+    },
+    {
+        "id": 15,
+        "name": "Crème Brûlée Vanille Bourbon",
+        "category": "Desserts",
+        "price": 7.5,
+        "image": "assets\/img\/menu\/1773848356_CremeBrulee.jpg",
+        "description": "Parfumée aux gousses de vanille, caramel croquant maison.",
+        "active": true,
+        "created_at": "2026-03-18T16:39:16+01:00",
+        "updated_at": "2026-03-18T16:39:16+01:00"
+    }
+]
