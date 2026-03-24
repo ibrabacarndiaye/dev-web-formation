@@ -21,5 +21,22 @@
             </li>
           </ul>
         </div>
+
+        <!-- Menu mobile -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li>index.phpAccueil</a></li>
+                    <li>view-user.phpRéserver</a></li>
+                    <li>menu.phpMenu</a></li>
+                    <li>contact.phpContact</a></li>
+                </ul>
+            </div>
+        </div>
       </div>
     </nav>

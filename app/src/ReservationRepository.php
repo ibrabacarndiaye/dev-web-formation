@@ -1,90 +1,78 @@
 <?php
-require_once __DIR__ . '/JsonRepository.php';
+// Charge la classe mère qui gère le JSON
+require_once __DIR__ . '/../src/JsonRepository.php';
 
 class ReservationRepository extends JsonRepository
 {
     public function __construct(string $filePath = __DIR__ . '/../../storage/reservations.json')
     {
+        // Initialise le chemin du fichier JSON
         parent::__construct($filePath);
     }
 
-    /*Valide les données minimales d'une réservation.*/
+    // Vérifie que les données envoyées sont valides
     public function validate(array $data): array
     {
         $errors = [];
 
-        // Nom
-        $name = trim($data['name'] ?? '');
-        if (mb_strlen($name) < 2) {
-            $errors['name'] = "Le nom est trop court (min 2 caractères).";
-        }
+        // Vérifie le nom
+        if (strlen(trim($data['name'] ?? '')) < 2)
+            $errors['name'] = "Nom trop court.";
 
-        // Contact (email OU téléphone)
-        $contact = trim($data['contact'] ?? '');
-        $isEmail = filter_var($contact, FILTER_VALIDATE_EMAIL);
-        $isPhone = preg_match('/^[0-9 +().-]{7,}$/', $contact);
-        if (!$isEmail && !$isPhone) {
-            $errors['contact'] = "Veuillez fournir un email ou un téléphone valide.";
-        }
+        // Vérifie le contact
+        if (empty($data['contact']))
+            $errors['contact'] = "Contact requis.";
 
-        // Date / Heure
-        if (empty($data['date'])) {
+        // Vérifie la date
+        if (empty($data['date']))
             $errors['date'] = "Date requise.";
-        }
-        if (empty($data['time'])) {
+
+        // Vérifie l’heure
+        if (empty($data['time']))
             $errors['time'] = "Heure requise.";
-        }
 
-        // Guests
-        $guests = (string)($data['guests'] ?? '');
-        if ($guests === '') {
-            $errors['guests'] = "Veuillez indiquer le nombre de personnes.";
-        }
+        // Vérifie le nombre de personnes
+        if (empty($data['guests']))
+            $errors['guests'] = "Nombre de personnes requis.";
 
+        // Retourne : OK ou erreurs
         return [empty($errors), $errors];
     }
 
-    /*Créer une réservation avec statut par défaut 'pending'*/
+    // Crée une nouvelle réservation
     public function createReservation(array $input): array
     {
-        [$ok, $errors] = $this->validate($input);
-        if (!$ok) {
-            return ['ok' => false, 'errors' => $errors];
-        }
+        // Valide les données du formulaire
+        [$ok, $err] = $this->validate($input);
+        if (!$ok) return ['ok' => false, 'errors' => $err];
 
+        // Prépare la réservation (sans id → auto-géré dans JsonRepository)
         $record = [
-            'name'    => trim($input['name']),
-            'contact' => trim($input['contact']),
-            'date'    => $input['date'],
-            'time'    => $input['time'],
-            'guests'  => $input['guests'],
-            'notes'   => trim($input['notes'] ?? ''),
-            'status'  => 'pending',
-            'created_at' => date('c'), // ISO 8601
+            'name'       => trim($input['name']),
+            'contact'    => trim($input['contact']),
+            'date'       => $input['date'],
+            'time'       => $input['time'],
+            'guests'     => $input['guests'],
+            'notes'      => trim($input['notes'] ?? ''),
+            'status'     => 'pending',   // Statut par défaut
+            'created_at' => date('c')    // Date ISO
         ];
 
-        $created = $this->create($record);
-
-        return ['ok' => true, 'data' => $created];
+        // Enregistre dans JSON (génère l'id automatiquement)
+        return ['ok' => true, 'data' => $this->create($record)];
     }
 
-    /* Modifier le statut ('pending' | 'confirmed' | 'cancelled')*/
-    public function updateStatus(int $id, string $status): ?array
-    {
-        $allowed = ['pending', 'confirmed', 'cancelled'];
-        if (!in_array($status, $allowed, true)) {
-            return null;
-        }
-        return $this->update($id, ['status' => $status]);
-    }
-
-    /*Filtrer par statut */
+    // Retourne les réservations selon un statut
     public function filterByStatus(?string $status): array
     {
-        $all = $this->all();
-        if (!$status || $status === 'all') {
-            return $all;
-        }
-        return array_values(array_filter($all, fn($r) => ($r['status'] ?? 'pending') === $status));
+        $all = $this->all(); // Récupère tout
+
+        if (!$status || $status === "all")
+            return $all;      // Si pas de filtre → tout
+
+        // Filtre par statut
+        return array_values(array_filter($all, fn($r) =>
+            ($r['status'] ?? 'pending') === $status
+        ));
     }
 }

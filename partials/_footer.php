@@ -1,6 +1,6 @@
 <?php
 /* ==========================================
-   FOOTER SIMPLE — EasyFood Reservation
+   FOOTER  — EasyFood Reservation
    ========================================== */
 ?>
 <footer class="bg-dark text-light pt-4 mt-5">

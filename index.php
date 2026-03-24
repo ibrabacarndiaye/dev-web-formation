@@ -22,7 +22,7 @@ foreach ($menuItems as $item) {
     <title>EasyFood Reservation - Accueil</title>
     <?php include __DIR__ . '/partials/_head.php'; ?>
 
-    <!-- STYLE GLOBAL PERSONNALISÉ -->
+    <!-- STYLE GLOBAL -->
     <style>
         :root {
             --primary: #e63946;
@@ -90,15 +90,13 @@ foreach ($menuItems as $item) {
             font-size: 1.4rem;
             margin-bottom: 1rem;
         }
-    </style>
+    </style> 
 </head>
 
 <body>
     <?php include __DIR__ . '/partials/_navbar.php'; ?>
 
-    <!-- ============================= -->
     <!-- SECTION HERO -->
-    <!-- ============================= -->
     <header class="hero mb-5">
         <div class="content container">
             <span class="badge bg-danger-subtle text-light bg-opacity-50 rounded-pill px-3 py-2 mb-3">
@@ -124,9 +122,7 @@ foreach ($menuItems as $item) {
         </div>
     </header>
 
-    <!-- ============================= -->
     <!-- SECTION AVANTAGES -->
-    <!-- ============================= -->
     <section class="py-5 bg-light">
         <div class="container text-center">
             <h2 class="fw-bold mb-1">Pourquoi choisir EasyFood ?</h2>
@@ -159,10 +155,7 @@ foreach ($menuItems as $item) {
             </div>
         </div>
     </section>
-
-    <!-- ============================= -->
     <!-- SECTION MENU DYNAMIQUE -->
-    <!-- ============================= -->
     <section id="menu" class="container my-5">
       <h2 class="fw-bold mb-4 text-center">Nos incontournables</h2>
 
@@ -222,10 +215,7 @@ foreach ($menuItems as $item) {
     </section>
 
 
-
-    <!-- ============================= -->
     <!-- SECTION COMMENT ÇA MARCHE -->
-    <!-- ============================= -->
     <section class="py-5 bg-light">
         <div class="container">
             <h2 class="fw-bold text-center mb-4">Comment ça marche ?</h2>

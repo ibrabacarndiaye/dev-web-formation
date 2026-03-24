@@ -2,7 +2,7 @@
 define('MENU_JSON', __DIR__ . '/../data/menu.json');
 
 /**
- * Charger le menu (tableau).
+ * Charger le menu.
  */
 function menu_load(): array {
     if (!file_exists(MENU_JSON)) {

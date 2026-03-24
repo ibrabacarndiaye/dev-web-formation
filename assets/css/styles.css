@@ -1,6 +1,6 @@
 /* =========================================================
    VARIABLES GLOBALES
-   ========================================================= */
+========================================================= */
 :root {
   --primary: #e63946;
   --dark: #111827;
@@ -10,45 +10,31 @@
 
 /* =========================================================
    LAYOUT GLOBAL — Sticky Footer
-   ========================================================= */
-html, body {
-  height: 100%;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Enveloppe du contenu principal */
-.main-wrapper {
-  flex: 1 0 auto;
-}
-
-/* Footer en bas si contenu court */
-footer {
-  margin-top: auto;
-}
+========================================================= */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.main-wrapper { flex: 1 0 auto; }
+footer { margin-top: auto; }
 
 /* =========================================================
    ACCESSIBILITÉ
-   ========================================================= */
+========================================================= */
 a, button, input, select, textarea {
   outline-color: var(--primary);
 }
 
 /* =========================================================
    NAVBAR / MARQUE
-   ========================================================= */
-.nav-marque,
-.navbar-brand {
+========================================================= */
+.navbar-brand,
+.nav-marque {
   font-weight: 700;
   letter-spacing: .2px;
 }
 
 /* =========================================================
-   HERO (Page d’accueil)
-   ========================================================= */
+   HERO — Page d’accueil
+========================================================= */
 .hero {
   position: relative;
   min-height: 70vh;
@@ -59,198 +45,241 @@ a, button, input, select, textarea {
   background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920&auto=format&fit=crop');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
 }
 .hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,.45);
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.45);
 }
-.hero .content {
-  position: relative;
-  z-index: 1;
-  max-width: 900px;
-  padding: 1rem;
-}
-.hero h1 {
-  font-weight: 800;
-  line-height: 1.1;
-}
-.hero .lead {
-  font-size: 1.15rem;
-  opacity: .95;
-}
+.hero .content { position:relative; z-index:1; max-width:900px; }
+.hero h1 { font-weight:800; line-height:1.1; }
 
-/* BADGES DOUX (Hero) */
+/* Badge doux (Hero) */
 .badge-soft {
-  background: rgba(255,255,255,.15);
-  border: 1px solid rgba(255,255,255,.3);
-  color: #fff;
-  backdrop-filter: blur(4px);
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.3);
+  color:#fff;
+  backdrop-filter:blur(4px);
 }
 
 /* =========================================================
-   BLOC — Espace Client
-   ========================================================= */
+   BLOC ESPACE CLIENT
+========================================================= */
 .bandeau-client {
-  background: #0b132b;
-  color: #fff;
-  padding: 2.25rem 0;
-  background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  position: relative;
+  background:#0b132b;
+  color:#fff;
+  padding:2.25rem 0;
+  background-image:url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1600&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
 }
 .bandeau-client::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,.5);
-}
-.bandeau-client .conteneur {
-  position: relative;
-  z-index: 1;
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.5);
 }
 .badge-doux {
-  background: rgba(230,57,70,.08);
-  color: var(--primary);
-  border: 1px solid rgba(230,57,70,.25);
+  background:rgba(230,57,70,.08);
+  color:var(--primary);
 }
 
+/* Formulaires */
 .section-formulaire {
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: .75rem;
-  padding: 1.25rem;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:.75rem;
+  padding:1.25rem;
 }
 
-/* Cartes menu */
-.grille-menu img {
-  height: 180px;
-  object-fit: cover;
-}
-.carte-menu {
-  transition: transform .2s ease, box-shadow .2s ease;
-}
+/* Cartes menu (front) */
+.grille-menu img { height:180px; object-fit:cover; }
+.carte-menu { transition:.2s; }
 .carte-menu:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 1rem 1.5rem rgba(0,0,0,.08);
+  transform:translateY(-4px);
+  box-shadow:0 1rem 1.5rem rgba(0,0,0,.08);
 }
 
-/* =========================================================
-   CARTES — Page d’accueil
-   ========================================================= */
+/* Catégories accueil */
 .category-card img {
-  height: 180px;
-  object-fit: cover;
-  border-top-left-radius: .5rem;
-  border-top-right-radius: .5rem;
+  height:180px;
+  object-fit:cover;
+  border-radius:.5rem .5rem 0 0;
 }
-.category-card .card {
-  transition: transform .25s ease, box-shadow .25s ease;
-}
+
+/* Hover */
+.category-card .card { transition:.25s; }
 .category-card .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 1.25rem 1.75rem rgba(0,0,0,.08);
+  transform:translateY(-4px);
+  box-shadow:0 1.25rem 1.75rem rgba(0,0,0,.1);
 }
 
 /* =========================================================
    ÉTAPES (How it works)
-   ========================================================= */
+========================================================= */
 .step {
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: .75rem;
-  padding: 1.25rem;
-  height: 100%;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:.75rem;
+  padding:1.25rem;
 }
 .step .icon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #ffe9ec;
-  color: var(--primary);
-  font-size: 1.25rem;
+  width:52px; height:52px;
+  border-radius:50%;
+  display:grid; place-items:center;
+  background:#ffe9ec;
+  color:var(--primary);
 }
 
-/* =========================================================
-   TESTIMONIALS
-   ========================================================= */
+/* Testimonials */
 .testimonial {
-  background: #fff;
-  border: 1px solid #eee;
-  border-radius: .75rem;
-  padding: 1.25rem;
-  height: 100%;
+  background:#fff;
+  border:1px solid #eee;
+  border-radius:.75rem;
+  padding:1.25rem;
 }
 
 /* =========================================================
-   BLOC — Administration
-   ========================================================= */
-.badge-statut { font-weight: 600; }
-.statut-confirmee { background: #d1e7dd; color: #0f5132; }
-.statut-attente  { background: #fff3cd; color: #664d03; }
-.statut-annulee  { background: #f8d7da; color: #842029; }
+   ADMIN — TABLEAUX, KPI, EDITIONS
+========================================================= */
+
+/* Badges statuts */
+.badge-statut { font-weight:600; }
+.statut-confirmee { background:#d1e7dd; color:#0f5132; }
+.statut-attente  { background:#fff3cd; color:#664d03; }
+.statut-annulee  { background:#f8d7da; color:#842029; }
 
 /* Puces */
-.puce {
-  width: 8px; height: 8px;
-  display: inline-block;
-  border-radius: 50%;
-  margin-right: .35rem;
-  vertical-align: middle;
-}
-.puce-success { background: #198754; }
-.puce-warning { background: #ffc107; }
-.puce-danger  { background: #dc3545; }
+.puce { width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:.4rem; }
+.puce-success{ background:#198754; }
+.puce-warning{ background:#ffc107; }
+.puce-danger{  background:#dc3545; }
 
-.table thead th { white-space: nowrap; }
-.table-hover tbody tr:hover { background: #f9fafb; }
+/* Tableau admin */
+.table thead th { white-space:nowrap; }
+.table-hover tbody tr:hover { background:#f9f9f9; }
 
+/* KPI */
 .carte-kpi {
-  border: 1px solid #eee;
-  border-radius: .75rem;
+  border:1px solid #eee;
+  border-radius:.75rem;
 }
 .kpi-icone {
-  width: 42px; height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #f1f3f5;
-  color: #495057;
+  width:42px;height:42px;
+  display:grid;place-items:center;
+  border-radius:50%;
+  background:#f1f3f5;
+  color:#495057;
 }
-
-.offcanvas-header { border-bottom: 1px solid #eee; }
-.offcanvas-footer { border-top: 1px solid #eee; }
 
 /* =========================================================
-   FOOTER
-   ========================================================= */
-footer.bg-dark.text-light {
-  /* padding et marges gérés via Bootstrap */
-}
-footer h6 { margin-bottom: .35rem; }
-footer .list-unstyled.small { margin-bottom: 0; }
-footer hr.border-secondary {
-  opacity: .4;
-  margin: .75rem 0 1rem;
+   TABLEAUX RESPONSIVES PRO (ADMIN)
+========================================================= */
+@media (max-width: 768px) {
+
+  .table-responsive table thead {
+      display: none;
+  }
+
+  .table-responsive table,
+  .table-responsive table tbody,
+  .table-responsive table tr,
+  .table-responsive table td {
+      display: block;
+      width: 100%;
+  }
+
+  .table-responsive table tr {
+      margin-bottom: 1rem;
+      border: 1px solid #eee;
+      border-radius: .75rem;
+      padding: .75rem;
+      background: #fff;
+  }
+
+  .table-responsive table td {
+      border: none !important;
+      padding: .4rem 0;
+      position: relative;
+  }
+
+  .table-responsive table td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: #444;
+      display: block;
+      margin-bottom: .35rem;
+      font-size: .85rem;
+      opacity: .85;
+  }
 }
 
+/* === ADMIN — AFFICHAGE MOBILE DES PLATS EN MODE "CARTE" === */
+
+@media (max-width: 768px) {
+
+  /* On masque le tableau complet */
+  #tableau-plats { display: none !important; }
+
+  /* On affiche la liste des cartes */
+  #cards-plats { display: block !important; }
+
+  .plat-card {
+    border: 1px solid #eee;
+    border-radius: .75rem;
+    padding: 1rem;
+    background: #fff;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .plat-card img {
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: .5rem;
+  }
+
+  .plat-card .details {
+    flex-grow: 1;
+  }
+
+  .plat-card .nom {
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .plat-card .categorie {
+    font-size: .85rem;
+    color: #6c757d;
+  }
+
+  .plat-card .prix {
+    font-weight: bold;
+    color: var(--primary);
+  }
+
+  .plat-card .actions {
+    margin-top: .5rem;
+  }
+
+  .plat-card button {
+    margin-right: .25rem;
+  }
+}
+
+/* Mode Desktop : cartes masquées */
+#cards-plats {
+  display: none;
+}
+/* =========================================================
+   FOOTER
+========================================================= */
 footer a.text-white-50 {
   color: rgba(255,255,255,.6) !important;
-  text-decoration: none;
 }
-footer a.text-white-50:hover,
-footer a.text-white-50:focus {
+footer a.text-white-50:hover {
   color: #fff !important;
-  text-decoration: underline;
-}
-
-@media (max-width: 767.98px) {
-  footer .row > [class*="col-"] {
-    text-align: center !important;
-  }
 }
