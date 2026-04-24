@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<?php
+<?php 
 require_once __DIR__ . '/lib/menu-store.php';
 
 // Charger tous les plats
@@ -94,7 +94,58 @@ foreach ($menuItems as $item) {
 </head>
 
 <body>
+    <!-- NAVBAR -->
     <?php include __DIR__ . '/partials/_navbar.php'; ?>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+        <ul class="navbar-nav">
+
+            <li>
+                <a href="index.php" class="nav-link">Accueil</a>
+            </li>
+
+            <?php if (!isset($_SESSION['user'])): ?>
+
+                <li>
+                    <a href="login.php" class="nav-link">Connexion</a>
+                </li>
+                <li>
+                    <a href="register.php" class="nav-link">Inscription</a>
+                </li>
+
+            <?php else: ?>
+
+                <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                    <li>
+                        <a href="view-admin.php" class="nav-link">Admin</a>
+                    </li>
+                <?php else: ?>
+                    <li>
+                        <a href="view-user.php" class="nav-link">Mon espace</a>
+                    </li>
+                <?php endif; ?>
+
+                <li class="mt-2 text-secondary small">
+                    Connecté : <?= htmlspecialchars($_SESSION['user']['name']) ?>
+                </li>
+
+                <li>
+                    <a href="logout.php" class="nav-link text-danger">
+                        Déconnexion
+                    </a>
+                </li>
+
+            <?php endif; ?>
+
+        </ul>
+    </div>
+</div>
+    <!-- FIN NAVBAR -->
 
     <!-- SECTION HERO -->
     <header class="hero mb-5">

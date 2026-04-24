@@ -1,89 +1,189 @@
 <?php
-// Charge la logique des réservations
+// ============================================================
+// PROTECTION : utilisateur connecté obligatoire
+// ============================================================
+require_once __DIR__ . '/app/helpers/auth.php';
+requireUser();
+
+// Données utilisateur
+$user = $_SESSION['user'];
+
+// ============================================================
+// LOGIQUE RÉSERVATION
+// ============================================================
 require_once __DIR__ . '/app/controllers/ReservationController.php';
 
-// Si le formulaire est soumis
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$errorMsg = '';
 
-    // On tente d'enregistrer la réservation
+if (isset($_POST['create_reservation'])) {
+
     $result = ReservationController::handleCreate();
 
-    // Si OK → on renvoie vers la page avec un message de succès
     if ($result['ok']) {
-        header("Location: view-user.php?success=1");
+        header("Location: view-user.php?reservation=success");
         exit;
+    } else {
+        $errorMsg = "Erreur lors de la réservation.";
     }
 }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <title>Réservation - EasyFood</title>
-
-    <!-- CSS, Bootstrap… -->
+    <title>Mon espace - EasyFood</title>
     <?php include __DIR__ . '/partials/_head.php'; ?>
 </head>
 
-<body>
+<body class="bg-light">
 
-<!-- Navigation principale -->
 <?php include __DIR__ . '/partials/_navbar.php'; ?>
 
+<!-- ============================================================
+     OFFCANVAS MOBILE
+============================================================ -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="navbar-nav">
+            <li>
+                <a href="index.php" class="nav-link">Accueil</a>
+            </li>
+            <li>
+                <a href="view-user.php" class="nav-link">Mon espace</a>
+            </li>
+            <li class="mt-2 text-secondary small">
+                Connecté : <?= htmlspecialchars($user['name']) ?>
+            </li>
+            <li>
+                <a href="logout.php" class="nav-link text-danger">Déconnexion</a>
+            </li>
+        </ul>
+    </div>
+</div>
 
-
-
-<section class="container py-4">
-    <h1 class="h3 mb-4">Réservation</h1>
-
-    <!-- Message succès après enregistrement -->
-    <?php if (!empty($_GET['success'])): ?>
-        <div class="alert alert-success">✅ Réservation envoyée !</div>
-    <?php endif; ?>
-
-    <!-- Formulaire qui envoie les données à ce même fichier -->
-    <form method="post" action="">
-        <input type="hidden" name="action" value="create"> <!-- Indique l'action -->
-
-        <div class="mb-3">
-            <label>Nom complet</label>
-            <input type="text" name="name" class="form-control" required> <!-- Nom -->
-        </div>
-
-        <div class="mb-3">
-            <label>Contact</label>
-            <input type="text" name="contact" class="form-control" required> <!-- Email ou téléphone -->
-        </div>
-
-        <div class="row g-3">
-            <div class="col-md-4">
-                <label>Personnes</label>
-                <input type="number" name="guests" min="1" class="form-control" required> <!-- Nb personnes -->
-            </div>
-
-            <div class="col-md-4">
-                <label>Date</label>
-                <input type="date" name="date" class="form-control" required> <!-- Date -->
-            </div>
-
-            <div class="col-md-4">
-                <label>Heure</label>
-                <input type="time" name="time" class="form-control" required> <!-- Heure -->
-            </div>
-        </div>
-
-        <div class="mb-3 mt-3">
-            <label>Notes</label>
-            <textarea name="notes" class="form-control"></textarea> <!-- Commentaire -->
-        </div>
-
-        <button class="btn btn-primary">
-            <i class="bi bi-calendar-check"></i> Réserver
-        </button>
-    </form>
+<!-- ============================================================
+     HERO IMAGE (OPTION 3 : OVERLAY SOMBRE)
+============================================================ -->
+<section class="text-white d-flex align-items-center mb-5"
+    style="
+        background:
+        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
+        url('assets/img/hero-reservation.jpg');
+        background-size: cover;
+        background-position: center;
+        min-height: 300px;
+    ">
+    <div class="container text-center">
+        <h1 class="fw-bold mb-2">
+            Bienvenue <?= htmlspecialchars($user['name']) ?> 👋
+        </h1>
+        <p class="lead mb-0">
+            Réservez votre table en toute simplicité chez <strong>EasyFood</strong>
+        </p>
+    </div>
 </section>
 
-<?php include __DIR__ . '/partials/_footer.php'; ?>
-<?php include __DIR__ . '/partials/_libjs.php'; ?>
+<div class="container py-4">
 
+    <!-- ============================================================
+         MESSAGES
+    ============================================================ -->
+    <?php if (!empty($_GET['reservation'])): ?>
+        <div class="alert alert-success text-center mb-4">
+            ✅ Réservation envoyée avec succès !
+        </div>
+    <?php endif; ?>
+
+    <?php if ($errorMsg): ?>
+        <div class="alert alert-danger text-center mb-4">
+            <?= htmlspecialchars($errorMsg) ?>
+        </div>
+    <?php endif; ?>
+
+    <!-- ============================================================
+         CARTE INTRODUCTION
+    ============================================================ -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-calendar-heart fs-1 text-primary"></i>
+                    <h5 class="mt-3">Prêt à réserver ?</h5>
+                    <p class="text-muted mb-0">
+                        Choisissez votre date, votre heure et le nombre de personnes.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         FORMULAIRE DE RÉSERVATION
+    ============================================================ -->
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-8">
+
+            <form method="post" class="card shadow-sm p-4 border-0">
+
+                <h4 class="mb-4 text-center">
+                    📅 Nouvelle réservation
+                </h4>
+
+                <!-- Nom -->
+                <div class="mb-3">
+                    <label class="form-label">Nom complet</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+
+                <!-- Contact -->
+                <div class="mb-4">
+                    <label class="form-label">Contact</label>
+                    <input type="text" name="contact" class="form-control" required>
+                </div>
+
+                <!-- Détails -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label">👥 Personnes</label>
+                        <input type="number" name="guests" min="1" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">📆 Date</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">⏰ Heure</label>
+                        <input type="time" name="time" class="form-control" required>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="mb-4">
+                    <label class="form-label">📝 Notes (optionnel)</label>
+                    <textarea name="notes"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Allergies, demande spéciale, etc."></textarea>
+                </div>
+
+                <!-- Bouton -->
+                <button type="submit"
+                        name="create_reservation"
+                        class="btn btn-primary btn-lg w-100">
+                    <i class="bi bi-check-circle"></i>
+                    Confirmer la réservation
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<?php include __DIR__ . '/partials/_libjs.php'; ?>
 </body>
 </html>

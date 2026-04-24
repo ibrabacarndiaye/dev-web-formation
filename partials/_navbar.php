@@ -1,42 +1,70 @@
-    <nav id="nav-principale" class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" aria-label="Navigation principale">
-      <div class="container">
-        <a class="navbar-brand nav-marque" href="index.php">EasyFood Reservation</a>
-        <!-- <span class="badge bg-warning text-dark ms-2">Administrateur</span>  -->
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-contenu"
-                aria-controls="nav-contenu" aria-expanded="false" aria-label="Basculer la navigation">
-          <span class="navbar-toggler-icon"></span>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand" href="index.php">
+            EasyFood
+        </a>
+
+        <!-- Bouton mobile -->
+        <button class="navbar-toggler border-0" type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasNavbar">
+            <i class="bi bi-three-dots-vertical fs-3"></i>
         </button>
 
-        <div id="nav-contenu" class="collapse navbar-collapse">
-          <ul class="navbar-nav ms-auto">
-            <li class="nav-item">
-              <a href="index.php" class="nav-link"><i class="bi bi-house-door"></i> Accueil</a>
-            </li>
-            <li class="nav-item">
-              <a href="view-user.php" class="nav-link"><i class="bi bi-person"></i> Espace Client</a>
-            </li>
-            <li class="nav-item">
-              <a href="view-admin.php" class="nav-link"><i class="bi bi-person"></i> Admin</a>
-            </li>
-          </ul>
-        </div>
+        <!-- Menu desktop -->
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto align-items-center">
 
-        <!-- Menu mobile -->
-        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
-            <div class="offcanvas-header">
-                <h5 class="offcanvas-title">Menu</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
-            </div>
+                <li class="nav-item">
+                    <a href="index.php" class="nav-link">Accueil</a>
+                </li>
 
-            <div class="offcanvas-body">
-                <ul class="navbar-nav">
-                    <li>index.phpAccueil</a></li>
-                    <li>view-user.phpRéserver</a></li>
-                    <li>menu.phpMenu</a></li>
-                    <li>contact.phpContact</a></li>
-                </ul>
-            </div>
+                <?php if (!isset($_SESSION['user'])): ?>
+
+                    <!-- 🔓 Non connecté -->
+                    <li class="nav-item">
+                        <a href="login.php" class="nav-link">Connexion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="register.php" class="nav-link">Inscription</a>
+                    </li>
+
+                <?php else: ?>
+
+                    <!-- ✅ Connecté -->
+                    <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                        <li class="nav-item">
+                            <a href="view-admin.php" class="nav-link">Admin</a>
+                        </li>
+                    <?php else: ?>
+                        <li class="nav-item">
+                            <a href="view-user.php" class="nav-link">Mon espace</a>
+                        </li>
+                    <?php endif; ?>
+
+                    <li class="nav-item">
+                        <span class="nav-link text-warning">
+                            <?= htmlspecialchars($_SESSION['user']['name']) ?>
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="logout.php" class="nav-link text-danger">
+                            Déconnexion
+                        </a>
+                    </li>
+
+                <?php endif; ?>
+
+            </ul>
         </div>
-      </div>
-    </nav>
+    </div>
+</nav>
