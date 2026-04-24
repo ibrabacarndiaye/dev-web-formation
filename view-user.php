@@ -1,16 +1,17 @@
 <?php
-// ============================================================
-// PROTECTION : utilisateur connecté obligatoire
-// ============================================================
-require_once __DIR__ . '/app/helpers/auth.php';
-requireUser();
+require_once __DIR__ . '/app/config/database.php';
 
-// Données utilisateur
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['user'])) {
+    header("Location: index.php");
+    exit;
+}
+
 $user = $_SESSION['user'];
 
-// ============================================================
-// LOGIQUE RÉSERVATION
-// ============================================================
 require_once __DIR__ . '/app/controllers/ReservationController.php';
 
 $errorMsg = '';
@@ -29,7 +30,6 @@ if (isset($_POST['create_reservation'])) {
     }
 }
 
-// Définir date minimum (aujourd'hui)
 $minDate = date('Y-m-d');
 ?>
 <!DOCTYPE html>
@@ -43,9 +43,6 @@ $minDate = date('Y-m-d');
 
 <?php include __DIR__ . '/partials/_navbar.php'; ?>
 
-<!-- ============================================================
-     OFFCANVAS MOBILE
-============================================================ -->
 <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar">
     <div class="offcanvas-header">
         <h5 class="offcanvas-title">Menu</h5>
@@ -54,10 +51,13 @@ $minDate = date('Y-m-d');
     <div class="offcanvas-body">
         <ul class="navbar-nav">
             <li>
-                <a href="index.php" class="nav-link">Accueil</a>
+                <a href="index.php" class="nav-link">Retour à l'accueil</a>
             </li>
             <li>
-                <a href="view-user.php" class="nav-link">Mon espace</a>
+                <a href="view-user.php" class="nav-link">Réserver</a>
+            </li>
+            <li>
+                <a href="menu.php" class="nav-link">Menu</a>
             </li>
             <li class="mt-2 text-secondary small">
                 Connecté : <?= htmlspecialchars($user['name']) ?>
@@ -69,14 +69,11 @@ $minDate = date('Y-m-d');
     </div>
 </div>
 
-<!-- ============================================================
-     HERO IMAGE (OPTION 3 : OVERLAY SOMBRE)
-============================================================ -->
 <section class="text-white d-flex align-items-center mb-5"
     style="
         background:
         linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
-        url('assets/img/hero-reservation.jpg');
+        url('https://images.unsplash.com/photo-1517248135467-4c7dcad38c25?q=80&w=1920');
         background-size: cover;
         background-position: center;
         min-height: 300px;
@@ -93,9 +90,6 @@ $minDate = date('Y-m-d');
 
 <div class="container py-4">
 
-    <!-- ============================================================
-         MESSAGES
-    ============================================================ -->
     <?php if (!empty($_GET['reservation'])): ?>
         <div class="alert alert-success text-center mb-4">
             ✅ Réservation envoyée avec succès !
@@ -108,9 +102,6 @@ $minDate = date('Y-m-d');
         </div>
     <?php endif; ?>
 
-    <!-- ============================================================
-         CARTE INTRODUCTION
-    ============================================================ -->
     <div class="row justify-content-center mb-5">
         <div class="col-lg-8">
             <div class="card shadow-sm border-0">
@@ -125,19 +116,13 @@ $minDate = date('Y-m-d');
         </div>
     </div>
 
-    <!-- ============================================================
-         FORMULAIRE DE RÉSERVATION
-    ============================================================ -->
     <div class="row justify-content-center">
         <div class="col-md-10 col-lg-8">
 
             <form method="post" class="card shadow-sm p-4 border-0">
 
-                <h4 class="mb-4 text-center">
-                    📅 Nouvelle réservation
-                </h4>
+                <h4 class="mb-4 text-center">📅 Nouvelle réservation</h4>
 
-                <!-- Nom -->
                 <div class="mb-3">
                     <label class="form-label">Nom complet</label>
                     <input type="text" name="name" class="form-control <?= !empty($fieldErrors['name']) ? 'is-invalid' : '' ?>" 
@@ -147,7 +132,6 @@ $minDate = date('Y-m-d');
                     <?php endif; ?>
                 </div>
 
-                <!-- Contact -->
                 <div class="mb-4">
                     <label class="form-label">Contact (email ou téléphone)</label>
                     <input type="text" name="contact" class="form-control <?= !empty($fieldErrors['contact']) ? 'is-invalid' : '' ?>" 
@@ -158,7 +142,6 @@ $minDate = date('Y-m-d');
                     <?php endif; ?>
                 </div>
 
-                <!-- Détails -->
                 <div class="row g-3 mb-4">
                     <div class="col-md-4">
                         <label class="form-label">👥 Personnes</label>
@@ -171,7 +154,7 @@ $minDate = date('Y-m-d');
                     <div class="col-md-4">
                         <label class="form-label">📆 Date</label>
                         <input type="date" name="date" class="form-control <?= !empty($fieldErrors['date']) ? 'is-invalid' : '' ?>" 
-                               value="<?= htmlspecialchars($_POST['date'] ?? '') ?>" min="<?= $minDate ?>" required>
+                               value="<?= htmlspecialchars($_POST['date'] ?? '') ?>" min="<?= date('Y-m-d') ?>" required>
                         <?php if (!empty($fieldErrors['date'])): ?>
                             <div class="invalid-feedback"><?= htmlspecialchars($fieldErrors['date']) ?></div>
                         <?php endif; ?>
@@ -186,7 +169,6 @@ $minDate = date('Y-m-d');
                     </div>
                 </div>
 
-                <!-- Notes -->
                 <div class="mb-4">
                     <label class="form-label">📝 Notes (optionnel)</label>
                     <textarea name="notes"
@@ -195,10 +177,7 @@ $minDate = date('Y-m-d');
                               placeholder="Allergies, demande spéciale, etc."></textarea>
                 </div>
 
-                <!-- Bouton -->
-                <button type="submit"
-                        name="create_reservation"
-                        class="btn btn-primary btn-lg w-100">
+                <button type="submit" name="create_reservation" class="btn btn-primary btn-lg w-100">
                     <i class="bi bi-check-circle"></i>
                     Confirmer la réservation
                 </button>

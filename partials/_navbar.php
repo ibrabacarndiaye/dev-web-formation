@@ -9,7 +9,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
         <!-- Logo -->
         <a class="navbar-brand" href="index.php">
-            EasyFood
+            🍽️ EasyFood
         </a>
 
         <!-- Bouton mobile -->
@@ -25,6 +25,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <li class="nav-item">
                     <a href="index.php" class="nav-link">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="menu.php" class="nav-link">Menu</a>
                 </li>
 
                 <?php if (!isset($_SESSION['user'])): ?>
@@ -46,7 +50,10 @@ if (session_status() === PHP_SESSION_NONE) {
                         </li>
                     <?php else: ?>
                         <li class="nav-item">
-                            <a href="view-user.php" class="nav-link">Mon espace</a>
+                            <a href="view-user.php" class="nav-link">Réserver</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="profile.php" class="nav-link">Profil</a>
                         </li>
                     <?php endif; ?>
 

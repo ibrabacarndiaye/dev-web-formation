@@ -33,7 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'role' => $user['role']
             ];
 
-            // Redirection selon le rôle
             if ($user['role'] === 'admin') {
                 header("Location: view-admin.php");
             } else {
@@ -120,7 +119,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 <div class="card shadow-lg border-0 auth-card">
 
-                    <!-- Titre -->
                     <div class="text-center pt-4 px-4">
                         <span class="bg-danger bg-opacity-10 rounded-circle p-3 d-inline-block mb-3">
                             <i class="bi bi-person-circle text-danger fs-2"></i>
@@ -131,17 +129,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </p>
                     </div>
 
-                    <!-- Message erreur -->
                     <?php if ($msg): ?>
                         <div class="mx-4 mt-3 alert alert-danger text-center">
                             <i class="bi bi-exclamation-triangle"></i> <?= htmlspecialchars($msg) ?>
                         </div>
                     <?php endif; ?>
 
-                    <!-- Formulaire -->
                     <form method="post" class="p-4">
 
-                        <!-- Email -->
                         <div class="mb-3">
                             <label class="form-label fw-semibold text-dark">Email</label>
                             <div class="input-group">
@@ -157,7 +152,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
                         </div>
 
-                        <!-- Mot de passe -->
                         <div class="mb-4">
                             <div class="d-flex justify-content-between">
                                 <label class="form-label fw-semibold text-dark">Mot de passe</label>
@@ -183,7 +177,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         </button>
                     </form>
 
-                    <!-- Lien inscription -->
                     <div class="text-center pb-4">
                         <small class="text-muted">
                             Pas encore de compte ?
