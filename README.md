@@ -1,95 +1,110 @@
-Contexte du projet
-Je travaille sur un projet web appelé EasyFood, développé dans le cadre d’un projet scolaire (fil rouge).
-L’objectif du site est de proposer une plateforme de réservation de restaurant avec un système d’authentification, un espace utilisateur et un espace administrateur sécurisé.
+# EasyFood Reservation
 
-But du site
-Le site EasyFood permet :
+Plateforme de réservation de restaurant développée dans le cadre d'un projet scolaire (fil rouge).
 
-aux visiteurs de créer un compte et se connecter,
-aux utilisateurs connectés de réserver une table dans un restaurant,
-aux administrateurs de gérer les réservations et le menu du restaurant.
+## Fonctionnalités
 
-Le projet simule un cas réel de gestion de réservations, avec séparation des rôles (utilisateur / administrateur) et gestion sécurisée des données.
+### ✅ Authentification
+- Inscription / Connexion / Déconnexion
+- Mots de passe hashés avec `password_hash`
+- Gestion des sessions PHP
+- Validation côté serveur et client
 
-Fonctionnalités déjà mises en place
-✅ Authentification complète
+### ✅ Gestion des rôles
+- Rôle `user` par défaut à l'inscription
+- Rôle `admin` pour la gestion
+- Redirection automatique selon le rôle
 
-Inscription (register)
-Connexion (login)
-Déconnexion (logout)
-Mots de passe hashés avec password_hash
-Gestion des sessions PHP
+### ✅ Espace utilisateur
+- Page protégée
+- Formulaire de réservation (nom, contact, date, heure, personnes, notes)
+- Validation des dates (empêche les dates passées)
+- Email de confirmation automatique
 
-✅ Gestion des rôles
+### ✅ Espace administrateur
+- Tableau de bord avec statistiques
+- Recherche et filtres (par nom, date, statut)
+- Gestion des réservations (voir, modifier statut, supprimer)
+- Gestion du menu (ajouter, activer/désactiver, supprimer plats)
 
-Rôle user par défaut à l’inscription
-Rôle admin attribué manuellement ou par un administrateur
-Redirection automatique selon le rôle après connexion
+### ✅ Sécurité
+- Pages protégées côté serveur
+- Vérification des rôles
+- Requêtes préparées PDO
+- Affichage sécurisé `htmlspecialchars`
 
-✅ Espace utilisateur
+### ✅ Interface
+- Design responsive Bootstrap
+- Validation JavaScript en temps réel
+- Feedback visuel (erreurs, succès)
 
-Page protégée accessible uniquement si connecté
-Message de bienvenue personnalisé
-Formulaire de réservation (nom, contact, date, heure, nombre de personnes, notes)
-Interface responsive et moderne avec image “hero” et overlay
+## Technologies
 
-✅ Espace administrateur
+- **PHP** (back-end)
+- **MySQL** / **PDO** (base de données)
+- **HTML / CSS / Bootstrap 5**
+- **JavaScript** (validation, interactivité)
+- **XAMPP** (environnement local)
 
-Accès strictement réservé aux administrateurs
-Consultation de toutes les réservations
-Modification du statut des réservations (en attente, confirmée, annulée)
-Suppression de réservations
-Gestion du menu (ajout, modification, activation/désactivation, suppression)
-Upload d’images pour les plats
-Interface adaptée desktop et mobile
+## Architecture
 
-✅ Sécurité
+```
+dev-web-formation/
+├── app/
+│   ├── config/
+│   │   └── database.php
+│   ├── controllers/
+│   │   └── ReservationController.php
+│   ├── helpers/
+│   │   └── auth.php
+│   └── src/
+│       ├── JsonRepository.php
+│       └── ReservationRepository.php
+├── assets/
+│   └── img/
+├── data/
+│   └── menu.json
+├── lib/
+│   └── menu-store.php
+├── partials/
+│   ├── _footer.php
+│   ├── _head.php
+│   ├── _libjs.php
+│   └── _navbar.php
+├── storage/
+│   └── reservations.json
+├── index.php
+├── login.php
+├── register.php
+├── logout.php
+├── profile.php
+├── view-admin.php
+└── view-user.php
+```
 
-Pages protégées côté serveur
-Vérification des rôles
-Requêtes préparées avec PDO
-Affichage sécurisé avec htmlspecialchars
+## Installation
 
-✅ Interface et UX
+1. Clonez le projet
+2. Importez la base de données MySQL (voir `app/config/database.php`)
+3. Configurez la connexion dans `app/config/database.php`
+4. Lancez XAMPP et ouvrez `http://localhost/dev-web-formation`
 
-Design responsive avec Bootstrap
-Pages login et register avec image de fond (hero) et overlay sombre
-Carte centrale pour les formulaires
-Hiérarchie visuelle claire
+## Configuration base de données
 
+Éditez `app/config/database.php` :
 
-Technologies et outils utilisés
+```php
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'easyfood');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+```
 
-PHP (logique back-end)
-MySQL pour la base de données
-PDO pour l’accès sécurisé aux données
-phpMyAdmin pour la gestion de la base de données
-XAMPP comme environnement de développement local
-HTML / CSS / Bootstrap pour l’interface
-JavaScript léger (preview image, interactions simples)
+## Pour la soutenance
 
-
-Architecture du projet
-
-Séparation des responsabilités (helpers, controllers, vues)
-Helpers pour l’authentification (requireUser, requireAdmin)
-Controllers pour la logique métier (réservations)
-Code nettoyé pour éviter les doublons et améliorer la maintenabilité
-
-
-Ce qu’il reste éventuellement à faire / améliorer
-
-Vérifications finales et tests complets
-Harmonisation visuelle finale sur toutes les pages
-Ajout d’un petit bonus JavaScript (filtre ou recherche en admin)
-Préparation de l’explication orale du projet
-
-
-Objectif final
-Livrer un projet :
-
-fonctionnel,
-sécurisé,
-clair à maintenir,
-cohérent visuellement,
-et conforme aux exigences pédagogiques du projet fil rouge.
+Le projet est :
+- ✅ Fonctionnel
+- ✅ Sécurisé
+- ✅ Clair et maintenable
+- ✅ Cohérent visuellement
+- ✅ Conforme aux exigences pédagogiques
