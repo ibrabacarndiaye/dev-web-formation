@@ -175,7 +175,29 @@ a, button, input, select, textarea {
 
 /* =========================================================
    TABLEAUX RESPONSIVES PRO (ADMIN)
-========================================================= */
+   ========================================================= */
+@media (max-width: 991px) {
+  .admin-header .display-5 { font-size: 1.75rem; }
+  
+  .nav-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .nav-tabs .nav-link {
+    white-space: nowrap;
+  }
+  
+  .card-header .row g-3 > div {
+    margin-bottom: 0.5rem;
+  }
+  
+  .card-header .row g-3 {
+    gap: 0.5rem !important;
+  }
+}
+
 @media (max-width: 768px) {
 
   .table-responsive table thead {
@@ -215,7 +237,7 @@ a, button, input, select, textarea {
   }
 }
 
-/* === ADMIN — AFFICHAGE MOBILE DES PLATS EN MODE "CARTE" === */
+/* === ADMIN — AFFICHAGE MOBILE DES PLATS EN MODE "CARDE" === */
 
 @media (max-width: 768px) {
 
@@ -233,6 +255,7 @@ a, button, input, select, textarea {
     margin-bottom: 1rem;
     display: flex;
     gap: 1rem;
+    flex-wrap: wrap;
   }
 
   .plat-card img {
@@ -244,6 +267,7 @@ a, button, input, select, textarea {
 
   .plat-card .details {
     flex-grow: 1;
+    min-width: 150px;
   }
 
   .plat-card .nom {
@@ -263,10 +287,14 @@ a, button, input, select, textarea {
 
   .plat-card .actions {
     margin-top: .5rem;
+    width: 100%;
+    display: flex;
+    gap: 0.5rem;
   }
 
   .plat-card button {
-    margin-right: .25rem;
+    flex: 1;
+    font-size: 0.85rem;
   }
 }
 
@@ -275,8 +303,41 @@ a, button, input, select, textarea {
   display: none;
 }
 /* =========================================================
+   PROFILE
+   ========================================================= */
+.profile-header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.profile-info {
+  background: var(--light);
+  border-radius: .75rem;
+  padding: 1.5rem;
+}
+
+.profile-info .user-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #fff;
+  font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+  .profile-info .user-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+}
+
+/* =========================================================
    FOOTER
-========================================================= */
+   ========================================================= */
 footer a.text-white-50 {
   color: rgba(255,255,255,.6) !important;
 }

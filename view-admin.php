@@ -161,6 +161,127 @@ $menu = array_values($menu);
         .admin-header {
             background: linear-gradient(135deg, #e63946, #1d3557);
         }
+        
+        /* Stats Cards */
+        .stat-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        /* Modern Table */
+        .modern-table {
+            border: none;
+        }
+        .modern-table thead th {
+            background: #1d3557;
+            color: #fff;
+            border: none;
+            padding: 1rem;
+            font-weight: 500;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .modern-table thead th:first-child {
+            border-radius: 8px 0 0 0;
+        }
+        .modern-table thead th:last-child {
+            border-radius: 0 8px 0 0;
+        }
+        .modern-table tbody tr {
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.15s;
+        }
+        .modern-table tbody tr:hover {
+            background: linear-gradient(90deg, #f8f9fa 0%, #fff 100%);
+        }
+        .modern-table tbody td {
+            padding: 0.875rem 1rem;
+            vertical-align: middle;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .badge-confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        /* Action Buttons */
+        .action-btn {
+            padding: 0.35rem 0.6rem;
+            font-size: 0.8rem;
+            border-radius: 6px;
+        }
+        
+        /* Form Controls */
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            padding: 0.5rem 0.75rem;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #e63946;
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+        
+        /* Add Dish Card */
+        .add-dish-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 2px dashed #dee2e6;
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+        .add-dish-card:hover {
+            border-color: #e63946;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe9ec 100%);
+        }
+        
+        /* Dishes Cards */
+        .dish-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+        .dish-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .dish-card img {
+            height: 140px;
+            object-fit: cover;
+        }
     </style>
 </head>
 <body class="bg-light">
@@ -169,10 +290,36 @@ $menu = array_values($menu);
 
 <div class="admin-header text-white py-4">
     <div class="container">
-        <h1 class="display-5 fw-bold">
-            <i class="bi bi-speedometer2"></i> Administration
-        </h1>
-        <p class="mb-0">Gérez les réservations et le menu</p>
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-5 fw-bold mb-1">
+                    <i class="bi bi-speedometer2 me-2"></i>Administration
+                </h1>
+                <p class="mb-0 opacity-75">Gérez les réservations et le menu</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <div class="d-inline-flex gap-3">
+                    <div class="stat-card d-flex align-items-center">
+                        <div class="stat-icon bg-warning bg-opacity-25 text-warning me-3">
+                            <i class="bi bi-hourglass-split"></i>
+                        </div>
+                        <div>
+                            <div class="fs-4 fw-bold"><?= count(array_filter($reservations, fn($r) => ($r['status'] ?? 'pending') === 'pending')) ?></div>
+                            <div class="small text-muted">En attente</div>
+                        </div>
+                    </div>
+                    <div class="stat-card d-flex align-items-center">
+                        <div class="stat-icon bg-success bg-opacity-25 text-success me-3">
+                            <i class="bi bi-check-circle"></i>
+                        </div>
+                        <div>
+                            <div class="fs-4 fw-bold"><?= count(array_filter($reservations, fn($r) => ($r['status'] ?? '') === 'confirmed')) ?></div>
+                            <div class="small text-muted">Confirmées</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -180,16 +327,16 @@ $menu = array_values($menu);
 
     <?= $message ?>
 
-    <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+    <ul class="nav nav-pills nav-fill mb-4 gap-2" id="adminTabs" role="tablist">
         <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="reservations-tab" data-bs-toggle="tab" data-bs-target="#reservations" type="button">
-                <i class="bi bi-calendar-check"></i> Réservations
-                <span class="badge bg-danger ms-1"><?= count(array_filter($reservations, fn($r) => ($r['status'] ?? 'pending') === 'pending')) ?></span>
+            <button class="nav-link active rounded-pill px-4" id="reservations-tab" data-bs-toggle="tab" data-bs-target="#reservations" type="button">
+                <i class="bi bi-calendar-check me-2"></i>Réservations
+                <span class="badge bg-light text-dark ms-1"><?= count(array_filter($reservations, fn($r) => ($r['status'] ?? 'pending') === 'pending')) ?></span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link" id="menu-tab" data-bs-toggle="tab" data-bs-target="#menu" type="button">
-                <i class="bi bi-utensils"></i> Menu
+            <button class="nav-link rounded-pill px-4" id="menu-tab" data-bs-toggle="tab" data-bs-target="#menu" type="button">
+                <i class="bi bi-utensils me-2"></i>Menu
             </button>
         </li>
     </ul>
@@ -199,13 +346,16 @@ $menu = array_values($menu);
         <div class="tab-pane fade show active" id="reservations" role="tabpanel">
 
             <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header bg-white border-0">
-                    <div class="row g-3">
+                <div class="card-header bg-white border-0 py-3">
+                    <div class="row g-2 align-items-center">
                         <div class="col-md-4">
-                            <input type="text" id="searchInput" class="form-control" placeholder="Rechercher par nom ou contact..." value="<?= htmlspecialchars($search) ?>">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                                <input type="text" id="searchInput" class="form-control" placeholder="Rechercher..." value="<?= htmlspecialchars($search) ?>">
+                            </div>
                         </div>
                         <div class="col-md-3">
-                            <select id="statusFilter" class="form-select">
+                            <select id="statusFilter" class="form-select" onchange="applyFilter()">
                                 <option value="all">Tous les statuts</option>
                                 <option value="pending" <?= $filterStatus === 'pending' ? 'selected' : '' ?>>Pending</option>
                                 <option value="confirmed" <?= $filterStatus === 'confirmed' ? 'selected' : '' ?>>Confirmed</option>
@@ -213,7 +363,7 @@ $menu = array_values($menu);
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <input type="date" id="dateFilter" class="form-control" value="<?= htmlspecialchars($filterDate) ?>">
+                            <input type="date" id="dateFilter" class="form-control" onchange="applyFilter()" value="<?= htmlspecialchars($filterDate) ?>">
                         </div>
                         <div class="col-md-2">
                             <button class="btn btn-outline-primary w-100" onclick="applyFilter()">
@@ -224,8 +374,8 @@ $menu = array_values($menu);
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-hover" id="reservationsTable">
-                            <thead>
+                        <table class="table table-hover modern-table" id="reservationsTable">
+                            <thead class="small">
                                 <tr>
                                     <th>ID</th>
                                     <th>Nom</th>
@@ -264,10 +414,7 @@ $menu = array_values($menu);
                                                 <?php endif; ?>
                                             </td>
                                             <td>
-                                                <span class="badge bg-<?= 
-                                                    $r['status'] === 'confirmed' ? 'success' : 
-                                                    ($r['status'] === 'cancelled' ? 'danger' : 'warning') 
-                                                ?>">
+                                                <span class="status-badge badge-<?= $r['status'] ?>">
                                                     <?= htmlspecialchars($r['status']) ?>
                                                 </span>
                                             </td>
@@ -295,39 +442,6 @@ $menu = array_values($menu);
                                 <?php endif; ?>
                             </tbody>
                         </table>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body text-center">
-                            <h3 class="text-warning">
-                                <?= count(array_filter($reservations, fn($r) => ($r['status'] ?? 'pending') === 'pending')) ?>
-                            </h3>
-                            <p class="mb-0">En attente</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body text-center">
-                            <h3 class="text-success">
-                                <?= count(array_filter($reservations, fn($r) => ($r['status'] ?? '') === 'confirmed')) ?>
-                            </h3>
-                            <p class="mb-0">Confirmées</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body text-center">
-                            <h3 class="text-danger">
-                                <?= count(array_filter($reservations, fn($r) => ($r['status'] ?? '') === 'cancelled')) ?>
-                            </h3>
-                            <p class="mb-0">Annulées</p>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -387,7 +501,7 @@ $menu = array_values($menu);
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-hover">
+                        <table class="table table-hover modern-table">
                             <thead>
                                 <tr>
                                     <th>ID</th>

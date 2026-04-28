@@ -19,6 +19,12 @@ if (!isset($_SESSION['user'])) {
 
 $user = $_SESSION['user'];
 
+// Récupérer l'email de l'utilisateur pour pré-remplissage
+$stmt = $pdo->prepare("SELECT email FROM users WHERE id = :id");
+$stmt->execute([':id' => $user['id']]);
+$userData = $stmt->fetch();
+$userEmail = $userData['email'] ?? '';
+
 require_once __DIR__ . '/app/controllers/ReservationController.php';
 
 $errorMsg = '';
@@ -142,7 +148,7 @@ $minDate = date('Y-m-d');
                 <div class="mb-4">
                     <label class="form-label">Contact (email ou téléphone)</label>
                     <input type="text" name="contact" class="form-control <?= !empty($fieldErrors['contact']) ? 'is-invalid' : '' ?>" 
-                           value="<?= htmlspecialchars($_POST['contact'] ?? '') ?>" required
+                           value="<?= htmlspecialchars($_POST['contact'] ?? $userEmail) ?>" required
                            placeholder="votre@email.com ou 06 XX XX XX XX">
                     <?php if (!empty($fieldErrors['contact'])): ?>
                         <div class="invalid-feedback"><?= htmlspecialchars($fieldErrors['contact']) ?></div>
