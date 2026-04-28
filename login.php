@@ -2,13 +2,33 @@
 require_once __DIR__ . '/app/config/database.php';
 
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 3600,
+        'path' => '/',
+        'secure' => false,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
     session_start();
+}
+
+if (isset($_SESSION['user'])) {
+    if ($_SESSION['user']['role'] === 'admin') {
+        header("Location: view-admin.php");
+    } else {
+        header("Location: view-user.php");
+    }
+    exit;
 }
 
 $msg = '';
 $emailValue = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $emailValue = $email;
 
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';

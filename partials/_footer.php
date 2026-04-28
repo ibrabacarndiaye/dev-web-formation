@@ -18,17 +18,10 @@
         <h6 class="text-white-50 text-uppercase small">Liens</h6>
         <ul class="list-unstyled small mb-0">
           <li><a href="index.php" class="text-white-50 text-decoration-none">Accueil</a></li>
-          <li><a href="menu.php" class="text-white-50 text-decoration-none">Menu</a></li>
-          <?php if (isset($_SESSION['user'])): ?>
-            <?php if ($_SESSION['user']['role'] === 'admin'): ?>
-              <li><a href="view-admin.php" class="text-white-50 text-decoration-none">Administration</a></li>
-            <?php else: ?>
-              <li><a href="view-user.php" class="text-white-50 text-decoration-none">Mes réservations</a></li>
-              <li><a href="profile.php" class="text-white-50 text-decoration-none">Mon profil</a></li>
+          <li><a href="index.php" class="text-white-50 text-decoration-none">Menu</a></li>
+          <?php if (!isset($_SESSION['user'])): ?>
+            <li><a href="index.php" class="text-white-50 text-decoration-none">Connexion</a></li>
             <?php endif; ?>
-          <?php else: ?>
-            <li><a href="login.php" class="text-white-50 text-decoration-none">Connexion</a></li>
-          <?php endif; ?>
         </ul>
       </div>
 

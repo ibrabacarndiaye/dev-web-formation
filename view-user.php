@@ -2,11 +2,18 @@
 require_once __DIR__ . '/app/config/database.php';
 
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 3600,
+        'path' => '/',
+        'secure' => false,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
     session_start();
 }
 
 if (!isset($_SESSION['user'])) {
-    header("Location: index.php");
+    header("Location: login.php");
     exit;
 }
 
@@ -57,7 +64,7 @@ $minDate = date('Y-m-d');
                 <a href="view-user.php" class="nav-link">Réserver</a>
             </li>
             <li>
-                <a href="menu.php" class="nav-link">Menu</a>
+                <a href="index.php" class="nav-link">Menu</a>
             </li>
             <li class="mt-2 text-secondary small">
                 Connecté : <?= htmlspecialchars($user['name']) ?>

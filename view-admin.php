@@ -3,6 +3,13 @@ require_once __DIR__ . '/app/config/database.php';
 require_once __DIR__ . '/lib/menu-upload.php';
 
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 3600,
+        'path' => '/',
+        'secure' => false,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
     session_start();
 }
 
@@ -249,9 +256,11 @@ $menu = array_values($menu);
                                             <td><?= $r['guests'] ?></td>
                                             <td>
                                                 <?php if (!empty($r['notes'])): ?>
-                                                    <span class="text-muted" title="<?= htmlspecialchars($r['notes']) ?>">
+                                                    <button class="btn btn-sm btn-outline-info" onclick="viewNotes(<?= $r['id'] ?>, '<?= htmlspecialchars(addslashes($r['name'])) ?>', '<?= htmlspecialchars(addslashes($r['notes'])) ?>')">
                                                         <i class="bi bi-chat-left-text"></i>
-                                                    </span>
+                                                    </button>
+                                                <?php else: ?>
+                                                    <span class="text-muted">-</span>
                                                 <?php endif; ?>
                                             </td>
                                             <td>
@@ -340,7 +349,15 @@ $menu = array_values($menu);
                         </div>
                         <div class="col-md-3">
                             <label class="form-label">Catégorie</label>
-                            <input type="text" name="category" class="form-control" placeholder="Ex: Entrée, Plat, Dessert..." required>
+                            <input type="text" name="category" class="form-control" list="categoryList" placeholder="Tapez ou sélectionnez..." required>
+                            <datalist id="categoryList">
+                                <option value="Entrées">
+                                <option value="Pizzas">
+                                <option value="Burgers">
+                                <option value="Plats">
+                                <option value="Desserts">
+                                <option value="Boissons">
+                            </datalist>
                         </div>
                         <div class="col-md-2">
                             <label class="form-label">Prix ($)</label>
@@ -394,7 +411,7 @@ $menu = array_values($menu);
                                             </span>
                                         </td>
                                         <td>
-                                            <button class="btn btn-sm btn-outline-primary" onclick="editDish(<?= htmlspecialchars(json_encode($dish)) ?>">
+                                            <button class="btn btn-sm btn-outline-primary" onclick="editDish(<?= $dish['id'] ?>, '<?= htmlspecialchars(addslashes($dish['name'])) ?>', '<?= htmlspecialchars(addslashes($dish['category'])) ?>', <?= $dish['price'] ?>, '<?= htmlspecialchars(addslashes($dish['description'] ?? '')) ?>')">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <form method="post" class="d-inline">
@@ -426,6 +443,24 @@ $menu = array_values($menu);
 </div>
 
 <?php include __DIR__ . '/partials/_footer.php'; ?>
+
+<!-- Modal View Notes -->
+<div class="modal fade" id="viewNotesModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Notes - <span id="notesReservationName"></span></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p id="notesContent" class="mb-0 text-muted"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <!-- Modal Edit Dish -->
 <div class="modal fade" id="editDishModal" tabindex="-1">
@@ -487,13 +522,19 @@ document.getElementById('searchInput').addEventListener('keypress', function(e) 
     if (e.key === 'Enter') applyFilter();
 });
 
-function editDish(dish) {
-    document.getElementById('editId').value = dish.id;
-    document.getElementById('editName').value = dish.name || '';
-    document.getElementById('editCategory').value = dish.category || 'plat';
-    document.getElementById('editPrice').value = dish.price || 0;
-    document.getElementById('editDescription').value = dish.description || '';
-    document.getElementById('editImage').value = dish.image || '';
+function viewNotes(id, name, notes) {
+    document.getElementById('notesReservationName').textContent = name;
+    document.getElementById('notesContent').textContent = notes || 'Aucune note';
+    new bootstrap.Modal(document.getElementById('viewNotesModal')).show();
+}
+
+function editDish(id, name, category, price, description) {
+    document.getElementById('editId').value = id;
+    document.getElementById('editName').value = name;
+    document.getElementById('editCategory').value = category;
+    document.getElementById('editPrice').value = price;
+    document.getElementById('editDescription').value = description || '';
+    document.getElementById('editImage').value = '';
     new bootstrap.Modal(document.getElementById('editDishModal')).show();
 }
 </script>

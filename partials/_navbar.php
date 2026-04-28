@@ -1,5 +1,12 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 3600,
+        'path' => '/',
+        'secure' => false,
+        'httponly' => true,
+        'samesite' => 'Lax'
+    ]);
     session_start();
 }
 ?>
@@ -28,7 +35,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </li>
 
                 <li class="nav-item">
-                    <a href="menu.php" class="nav-link">Menu</a>
+                    <a href="index.php" class="nav-link">Menu</a>
                 </li>
 
                 <?php if (!isset($_SESSION['user'])): ?>
