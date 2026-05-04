@@ -1,110 +1,133 @@
-# EasyFood Reservation
+# EasyFood - Projet de Reservation Restaurant
 
-Plateforme de réservation de restaurant développée dans le cadre d'un projet scolaire (fil rouge).
+Projet fil rouge développé en PHP/MySQL avec gestion des rôles et espace d'administration.
 
-## Fonctionnalités
+---
 
-### ✅ Authentification
-- Inscription / Connexion / Déconnexion
-- Mots de passe hashés avec `password_hash`
-- Gestion des sessions PHP
-- Validation côté serveur et client
-
-### ✅ Gestion des rôles
-- Rôle `user` par défaut à l'inscription
-- Rôle `admin` pour la gestion
-- Redirection automatique selon le rôle
-
-### ✅ Espace utilisateur
-- Page protégée
-- Formulaire de réservation (nom, contact, date, heure, personnes, notes)
-- Validation des dates (empêche les dates passées)
-- Email de confirmation automatique
-
-### ✅ Espace administrateur
-- Tableau de bord avec statistiques
-- Recherche et filtres (par nom, date, statut)
-- Gestion des réservations (voir, modifier statut, supprimer)
-- Gestion du menu (ajouter, activer/désactiver, supprimer plats)
-
-### ✅ Sécurité
-- Pages protégées côté serveur
-- Vérification des rôles
-- Requêtes préparées PDO
-- Affichage sécurisé `htmlspecialchars`
-
-### ✅ Interface
-- Design responsive Bootstrap
-- Validation JavaScript en temps réel
-- Feedback visuel (erreurs, succès)
-
-## Technologies
-
-- **PHP** (back-end)
-- **MySQL** / **PDO** (base de données)
-- **HTML / CSS / Bootstrap 5**
-- **JavaScript** (validation, interactivité)
-- **XAMPP** (environnement local)
-
-## Architecture
+## 🏗️ Architecture du Projet
 
 ```
 dev-web-formation/
 ├── app/
-│   ├── config/
-│   │   └── database.php
+│   ├── config/database.php      # Connexion PDO MySQL
 │   ├── controllers/
 │   │   └── ReservationController.php
-│   ├── helpers/
-│   │   └── auth.php
 │   └── src/
-│       ├── JsonRepository.php
+│       ├── JsonRepository.php      # Gestion JSON
 │       └── ReservationRepository.php
-├── assets/
-│   └── img/
-├── data/
-│   └── menu.json
-├── lib/
-│   └── menu-store.php
-├── partials/
-│   ├── _footer.php
+├── data/menu.json           # Carte du restaurant
+├── storage/reservations.json # Réservations (JSON)
+├── partials/               # Composants réutilisables
 │   ├── _head.php
-│   ├── _libjs.php
-│   └── _navbar.php
-├── storage/
-│   └── reservations.json
-├── index.php
-├── login.php
-├── register.php
-├── logout.php
-├── profile.php
-├── view-admin.php
-└── view-user.php
+│   ├── _navbar.php
+│   ├── _footer.php
+│   └── _libjs.php
+├── index.php               # Accueil public + connexion
+├── register.php          # Inscription
+├── login.php             # Page de connexion
+├── logout.php            # Déconnexion
+├── profile.php          # Profil utilisateur
+├── view-user.php        # Réservation (espace client)
+└── view-admin.php      # Administration
 ```
 
-## Installation
+---
 
-1. Clonez le projet
-2. Importez la base de données MySQL (voir `app/config/database.php`)
-3. Configurez la connexion dans `app/config/database.php`
-4. Lancez XAMPP et ouvrez `http://localhost/dev-web-formation`
+## ⚙️ Configuration
 
-## Configuration base de données
+**Base de données** (`app/config/database.php`) :
+- Host : `localhost`
+- Port : `3307`
+- DB : `easyfood`
+- User : `easyfood_user`
+- Pass : `easyfood123`
 
-Éditez `app/config/database.php` :
+---
 
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'easyfood');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-```
+## 👥 Comptes disponibles
 
-## Pour la soutenance
+| Rôle | Email | Mot de passe |
+|------|-------|--------------|
+| Admin | `admin@easyfood.com` | `Admin123!` |
+| User | (à créer) | (libre) |
 
-Le projet est :
-- ✅ Fonctionnel
-- ✅ Sécurisé
-- ✅ Clair et maintenable
-- ✅ Cohérent visuellement
-- ✅ Conforme aux exigences pédagogiques
+---
+
+## ✅ Fonctionnalités implémentées
+
+### 1. Authentification
+- Inscription avec validation (nom, email, mot de passe)
+- Connexion sécurisée avec sessions PHP
+- Mots de passe hashés avec `password_hash()`
+- Déconnexion
+
+### 2. Gestion des rôles
+- **Visiteur** : accès public uniquement
+- **User** : réservation + profil
+- **Admin** : gestion complète (réservations + menu)
+
+### 3. Espace utilisateur
+- Formulaire de réservation
+- Validation des dates (pas de date passée)
+- Historique personnel dans le profil
+
+### 4. Espace administrateur
+- Tableau de bord (statistiques)
+- Recherche et filtres
+- CRUD réservations (statut, suppression)
+- CRUD menu (ajout, modification, activation)
+
+### 5. Sécurité
+- Pages protégées (session + rôle)
+-Requêtes préparées PDO
+- Protection XSS (`htmlspecialchars`)
+- Message d'accès refusé
+
+### 6. Interface
+- Bootstrap 5 responsive
+- Validation JavaScript temps réel
+- Feedback visuel (erreurs/succès)
+
+---
+
+## 🚀 Lancer le projet
+
+1.Démarrer XAMPP (Apache + MySQL)
+2. Ouvrir : `http://localhost/dev-web-formation/`
+
+---
+
+## 📋 Déroulement démo recommandé
+
+1. **Accueil** (visiteur) → header limité
+2. **Inscription** nouveau compte
+3. **Connexion** → header user (sans admin)
+4. **Réservation** → créer une réservation
+5. **Profil** → voir historique
+6. **Test sécurité** → aller sur `/admin` → message erreur
+7. **Déconnexion**
+8. **Connexion admin** → header avec lien Admin
+9. **Admin** → voir + valider la réservation
+10. **Test final** → se déconnecter → accès refusé
+
+---
+
+## 🎯 Points d'évaluation
+
+| Critère | Status |
+|--------|--------|
+| PHP objet (MVC) | ✅ Controllers, Repositories |
+| MySQL + PDO | ✅ Requêtes préparées |
+| Gestion rôles | ✅ user / admin |
+| Sécurité | ✅ Sessions, hash, XSS |
+| CRUD | ✅ Réservations + Menu |
+| Interface | ✅ Bootstrap, responsive |
+| JavaScript | ✅ Validation temps réel |
+
+---
+
+## 📝 Notes pour le projet
+
+- Les réservations sont stockées dans `storage/reservations.json`
+- Le menu est dans `data/menu.json`
+- Les images peuvent être uploadées (dossier à créer)

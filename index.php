@@ -17,6 +17,11 @@ $isLoggedIn = isset($_SESSION['user']);
 $msg = '';
 $emailValue = '';
 
+if (isset($_SESSION['error'])) {
+    $msg = $_SESSION['error'];
+    unset($_SESSION['error']);
+}
+
 if (!$isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login_email'])) {
     $email = trim($_POST['login_email'] ?? '');
     $password = $_POST['login_password'] ?? '';
@@ -158,6 +163,12 @@ $categoryIcons = [
 <body class="bg-light">
 
 <?php include __DIR__ . '/partials/_navbar.php'; ?>
+
+<?php if ($msg): ?>
+<div class="container mt-3">
+    <div class="alert alert-danger text-center"><?= htmlspecialchars($msg) ?></div>
+</div>
+<?php endif; ?>
 
 <!-- Hero Section -->
 <section class="menu-hero text-white py-5">

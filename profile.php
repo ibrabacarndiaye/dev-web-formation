@@ -60,6 +60,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $stmt = $pdo->prepare("SELECT * FROM users WHERE id = :id");
 $stmt->execute([':id' => $user['id']]);
 $userData = $stmt->fetch();
+
+$userEmail = $userData['email'] ?? '';
+
+$reservations = json_decode(file_get_contents(__DIR__ . '/storage/reservations.json'), true);
+$myReservations = array_filter($reservations, fn($r) => 
+    stripos($r['contact'] ?? '', $userEmail) !== false
+);
+
+usort($myReservations, function($a, $b) {
+    return strcmp($b['date'] . $b['time'], $a['date'] . $a['time']);
+});
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -193,6 +204,52 @@ $userData = $stmt->fetch();
                     <a href="view-user.php" class="btn btn-outline-primary btn-sm w-100 mt-2">
                         Faire une réservation
                     </a>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white border-0">
+                    <h5 class="mb-0">
+                        <i class="bi bi-calendar-check"></i> Mes réservations
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <?php if (empty($myReservations)): ?>
+                        <div class="text-center py-4 text-muted">
+                            <i class="bi bi-calendar-x" style="font-size: 2rem;"></i>
+                            <p class="mb-0 mt-2">Aucune réservation</p>
+                        </div>
+                    <?php else: ?>
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Heure</th>
+                                        <th>Personnes</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php foreach ($myReservations as $r): ?>
+                                        <tr>
+                                            <td><?= htmlspecialchars($r['date']) ?></td>
+                                            <td><?= htmlspecialchars($r['time']) ?></td>
+                                            <td><?= (int)$r['guests'] ?></td>
+                                            <td>
+                                                <span class="badge bg-<?= 
+                                                    ($r['status'] ?? 'pending') === 'confirmed' ? 'success' : 
+                                                    (($r['status'] ?? 'pending') === 'cancelled' ? 'danger' : 'warning')
+                                                ?>">
+                                                    <?= htmlspecialchars($r['status'] ?? 'pending') ?>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

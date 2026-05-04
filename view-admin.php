@@ -14,6 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
+    $_SESSION['error'] = "Accès réservé aux administrateurs.";
     header("Location: index.php");
     exit;
 }
@@ -239,9 +240,16 @@ $menu = array_values($menu);
         
         /* Action Buttons */
         .action-btn {
-            padding: 0.35rem 0.6rem;
-            font-size: 0.8rem;
+            padding: 0.5rem 0.8rem;
+            font-size: 0.85rem;
             border-radius: 6px;
+        }
+        
+        /* Status Select in table */
+        .status-select {
+            padding: 0.4rem;
+            font-size: 0.8rem;
+            min-width: 100px;
         }
         
         /* Form Controls */
@@ -418,24 +426,26 @@ $menu = array_values($menu);
                                                     <?= htmlspecialchars($r['status']) ?>
                                                 </span>
                                             </td>
-                                            <td>
-                                                <form method="post" class="d-inline">
-                                                    <input type="hidden" name="update_status" value="1">
-                                                    <input type="hidden" name="id" value="<?= $r['id'] ?>">
-                                                    <select name="status" class="form-select form-select-sm d-inline" style="width: auto;" onchange="this.form.submit()">
-                                                        <option value="pending" <?= ($r['status'] ?? 'pending') === 'pending' ? 'selected' : '' ?>>Pending</option>
-                                                        <option value="confirmed" <?= ($r['status'] ?? '') === 'confirmed' ? 'selected' : '' ?>>Confirmed</option>
-                                                        <option value="cancelled" <?= ($r['status'] ?? '') === 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
-                                                    </select>
-                                                </form>
+                                            <td class="align-middle">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <form method="post" class="d-inline">
+                                                        <input type="hidden" name="update_status" value="1">
+                                                        <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                                                        <select name="status" class="form-select form-select-sm status-select" onchange="this.form.submit()">
+                                                            <option value="pending" <?= ($r['status'] ?? 'pending') === 'pending' ? 'selected' : '' ?>>Pending</option>
+                                                            <option value="confirmed" <?= ($r['status'] ?? '') === 'confirmed' ? 'selected' : '' ?>>Confirmed</option>
+                                                            <option value="cancelled" <?= ($r['status'] ?? '') === 'cancelled' ? 'selected' : '' ?>>Cancelled</option>
+                                                        </select>
+                                                    </form>
 
-                                                <form method="post" class="d-inline" onsubmit="return confirm('Supprimer cette réservation ?')">
-                                                    <input type="hidden" name="delete_reservation" value="1">
-                                                    <input type="hidden" name="id" value="<?= $r['id'] ?>">
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
-                                                        <i class="bi bi-trash"></i>
-                                                    </button>
-                                                </form>
+                                                    <form method="post" class="d-inline" onsubmit="return confirm('Supprimer cette réservation ?')">
+                                                        <input type="hidden" name="delete_reservation" value="1">
+                                                        <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                            <i class="bi bi-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
