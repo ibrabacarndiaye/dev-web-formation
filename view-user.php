@@ -138,21 +138,14 @@ $minDate = date('Y-m-d');
 
                 <div class="mb-3">
                     <label class="form-label">Nom complet</label>
-                    <input type="text" name="name" class="form-control <?= !empty($fieldErrors['name']) ? 'is-invalid' : '' ?>" 
-                           value="<?= htmlspecialchars($_POST['name'] ?? $user['name'] ?? '') ?>" required>
-                    <?php if (!empty($fieldErrors['name'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($fieldErrors['name']) ?></div>
-                    <?php endif; ?>
+                    <input type="text" name="name" class="form-control" 
+                           value="<?= htmlspecialchars($user['name'] ?? '') ?>" readonly>
                 </div>
 
                 <div class="mb-4">
                     <label class="form-label">Contact (email ou téléphone)</label>
-                    <input type="text" name="contact" class="form-control <?= !empty($fieldErrors['contact']) ? 'is-invalid' : '' ?>" 
-                           value="<?= htmlspecialchars($_POST['contact'] ?? $userEmail) ?>" required
-                           placeholder="votre@email.com ou 06 XX XX XX XX">
-                    <?php if (!empty($fieldErrors['contact'])): ?>
-                        <div class="invalid-feedback"><?= htmlspecialchars($fieldErrors['contact']) ?></div>
-                    <?php endif; ?>
+                    <input type="text" name="contact" class="form-control" 
+                           value="<?= htmlspecialchars($userEmail) ?>" readonly>
                 </div>
 
                 <div class="row g-3 mb-4">
