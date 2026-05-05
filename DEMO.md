@@ -9,15 +9,13 @@
 
 ---
 
-## 🎬 Étape 2 : Inscription utilisateur
-- **Cliquer** sur "Inscription" (ou aller à `register.php`)
-- **Créer un compte** avec :
-  - Nom : `Jean Dupont`
-  - Email : `jean@test.com` (adresse non utilisée)
-  - Mot de passe : `Test1234`
-- **Validation** : les indicateurs de force du mot de passe s'affichent en temps réel
-- **Soumettre** et montrer le message de succès
-- **Se connecter** avec le nouveau compte
+## 🎬 Étape 2 : Inscription utilisateur (ou utiliser compte existant)
+- **Option A** : Créer un nouveau compte via "Inscription"
+- **Option B** : Utiliser un compte existant :
+  - Email : `user1@gmail.com` / Mot de passe : `user123`
+  - Email : `user2@gmail.com` / Mot de passe : `user123`
+- **Validation** : les indicateurs de force du mot de passe s'affichent en temps réel (lors de l'inscription)
+- **Se connecter** avec le compte choisi
 
 ---
 

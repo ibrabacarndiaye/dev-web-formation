@@ -44,12 +44,16 @@ dev-web-formation/
 
 ---
 
-## 👥 Comptes disponibles
+## 👥 Comptes disponibles (base de données)
 
 | Rôle | Email | Mot de passe |
 |------|-------|--------------|
 | Admin | `admin@easyfood.com` | `Admin123!` |
-| User | (à créer) | (libre) |
+| User | `user1@gmail.com` | `user123` |
+| User | `user2@gmail.com` | `user123` |
+| User | `jean@test.com` | `Test1234` |
+
+> Pour restaurer la base : importer `database.sql` dans phpMyAdmin (port 3307)
 
 ---
 
@@ -123,6 +127,15 @@ dev-web-formation/
 | CRUD | ✅ Réservations + Menu |
 | Interface | ✅ Bootstrap, responsive |
 | JavaScript | ✅ Validation temps réel |
+
+---
+
+## 📦 Fichiers pour la remise
+
+- `database.sql` - Export complet de la base (structure + données)
+- `data/menu.json` - Carte du restaurant (15 plats)
+- `storage/reservations.json` - Réservations existantes (10 entrées)
+- Images dans `assets/img/` et `assets/img/menu/`
 
 ---
 
