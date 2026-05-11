@@ -20,7 +20,9 @@ if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
 }
 
 require_once __DIR__ . '/app/controllers/ReservationController.php';
-require_once __DIR__ . '/lib/menu-store.php';
+require_once __DIR__ . '/app/src/MySqlMenuRepository.php';
+
+$menuRepo = new MySqlMenuRepository();
 
 $message = '';
 
@@ -50,17 +52,14 @@ if (isset($_POST['add_dish'])) {
     $imagePath = menu_upload_image('image');
 
     if ($name && $category && is_numeric($price)) {
-        $menu = menu_load();
-        $menu[] = [
-            'id' => menu_next_id($menu),
+        $menuRepo->create([
             'name' => $name,
             'category' => $category,
             'price' => round((float)$price, 2),
             'description' => $description,
             'image' => $imagePath,
             'active' => 1
-        ];
-        menu_save($menu);
+        ]);
         $message = '<div class="alert alert-success">Plat ajouté !</div>';
     }
 }
@@ -75,23 +74,20 @@ if (isset($_POST['update_dish'])) {
     $newImage = menu_upload_image('image');
 
     if ($id > 0 && $name && is_numeric($price)) {
-        $menu = menu_load();
-        foreach ($menu as &$dish) {
-            if ($dish['id'] === $id) {
-                $dish['name'] = $name;
-                $dish['category'] = $category;
-                $dish['price'] = round((float)$price, 2);
-                $dish['description'] = $description;
-                if ($newImage) {
-                    if (!empty($dish['image'])) {
-                        menu_delete_image($dish['image']);
-                    }
-                    $dish['image'] = $newImage;
-                }
-                break;
+        $data = [
+            'name' => $name,
+            'category' => $category,
+            'price' => round((float)$price, 2),
+            'description' => $description
+        ];
+        if ($newImage) {
+            $old = $menuRepo->find($id);
+            if (!empty($old['image'])) {
+                menu_delete_image($old['image']);
             }
+            $data['image'] = $newImage;
         }
-        menu_save($menu);
+        $menuRepo->update($id, $data);
         $message = '<div class="alert alert-success">Plat mis à jour !</div>';
     }
 }
@@ -99,9 +95,7 @@ if (isset($_POST['update_dish'])) {
 if (isset($_POST['delete_dish'])) {
     $id = (int)($_POST['id'] ?? 0);
     if ($id > 0) {
-        $menu = menu_load();
-        $menu = array_filter($menu, fn($dish) => $dish['id'] !== $id);
-        menu_save(array_values($menu));
+        $menuRepo->delete($id);
         $message = '<div class="alert alert-success">Plat supprimé !</div>';
     }
 }
@@ -110,14 +104,7 @@ if (isset($_POST['toggle_dish'])) {
     $id = (int)($_POST['id'] ?? 0);
     $active = (int)($_POST['active'] ?? 0);
     if ($id > 0) {
-        $menu = menu_load();
-        foreach ($menu as &$dish) {
-            if ($dish['id'] === $id) {
-                $dish['active'] = $active ? 0 : 1;
-                break;
-            }
-        }
-        menu_save($menu);
+        $menuRepo->update($id, ['active' => $active ? 0 : 1]);
         $message = '<div class="alert alert-success">Statut modifié !</div>';
     }
 }
@@ -149,8 +136,7 @@ if ($filterDate) {
 
 $reservations = array_reverse($reservations);
 
-$menu = menu_load();
-$menu = array_values($menu);
+$menu = $menuRepo->all();
 ?>
 <!DOCTYPE html>
 <html lang="fr">

@@ -1,5 +1,5 @@
 <?php 
-require_once __DIR__ . '/lib/menu-store.php';
+require_once __DIR__ . '/app/src/MySqlMenuRepository.php';
 require_once __DIR__ . '/app/config/database.php';
 
 if (session_status() === PHP_SESSION_NONE) {
@@ -53,7 +53,8 @@ if (!$isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login
     }
 }
 
-$menuItems = menu_load();
+$menuRepo = new MySqlMenuRepository();
+$menuItems = $menuRepo->all();
 
 $categories = [];
 foreach ($menuItems as $item) {

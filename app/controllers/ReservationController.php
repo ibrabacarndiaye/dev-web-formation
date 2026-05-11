@@ -1,40 +1,67 @@
 <?php
-require_once __DIR__ . '/../src/ReservationRepository.php';
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../src/MySqlReservationRepository.php';
 
 class ReservationController
 {
     public static function handleCreate(): array
     {
+        if (!isset($_SESSION['user']['id'])) {
+            return ['ok' => false, 'errors' => ['general' => 'Vous devez être connecté']];
+        }
+
+        $userId = (int)$_SESSION['user']['id'];
+        $pdo = DbConnection::get();
+        $stmt = $pdo->prepare("SELECT name, email FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+
+        if (!$user) {
+            return ['ok' => false, 'errors' => ['general' => 'Utilisateur introuvable']];
+        }
+
         $input = [
-            'name'    => $_POST['name'] ?? '',
-            'contact' => $_POST['contact'] ?? '',
             'date'    => $_POST['date'] ?? '',
             'time'    => $_POST['time'] ?? '',
             'guests'  => $_POST['guests'] ?? '',
             'notes'   => $_POST['notes'] ?? '',
         ];
 
-        $repo = new ReservationRepository();
-        return $repo->createReservation($input);
+        $repo = new MySqlReservationRepository();
+        [$ok, $errors] = $repo->validate($input);
+        if (!$ok) return ['ok' => false, 'errors' => $errors];
+
+        $record = [
+            'name'    => trim($user['name']),
+            'contact' => trim($user['email']),
+            'date'    => $input['date'],
+            'time'    => $input['time'],
+            'guests'  => $input['guests'],
+            'notes'   => trim($input['notes'] ?? ''),
+            'status'  => 'pending'
+        ];
+
+        $result = $repo->create($record);
+        return ['ok' => true, 'data' => $result];
     }
 
     public static function list(?string $status = null): array
     {
-        return (new ReservationRepository())->filterByStatus($status);
+        return (new MySqlReservationRepository())->filterByStatus($status);
     }
 
     public static function getAll(): array
     {
-        return (new ReservationRepository())->all();
+        return (new MySqlReservationRepository())->all();
     }
 
     public static function updateStatus(int $id, string $status): ?array
     {
-        return (new ReservationRepository())->update($id, ['status' => $status]);
+        return (new MySqlReservationRepository())->update($id, ['status' => $status]);
     }
 
     public static function delete(int $id): bool
     {
-        return (new ReservationRepository())->delete($id);
+        return (new MySqlReservationRepository())->delete($id);
     }
 }

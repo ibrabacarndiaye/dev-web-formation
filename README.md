@@ -130,7 +130,7 @@ dev-web-formation/
 
 ---
 
-## 📦 Fichiers pour la remise
+## 📦 Fichiers demandés pour la remise
 
 - `database.sql` - Export complet de la base (structure + données)
 - `data/menu.json` - Carte du restaurant (15 plats)

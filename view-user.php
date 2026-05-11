@@ -137,15 +137,29 @@ $minDate = date('Y-m-d');
                 <h4 class="mb-4 text-center">📅 Nouvelle réservation</h4>
 
                 <div class="mb-3">
-                    <label class="form-label">Nom complet</label>
-                    <input type="text" name="name" class="form-control" 
-                           value="<?= htmlspecialchars($user['name'] ?? '') ?>" readonly>
+                    <label class="form-label">
+                        <i class="bi bi-person-fill"></i> Nom complet
+                    </label>
+                    <div class="p-3 border rounded bg-light">
+                        <i class="bi bi-person-badge text-muted me-2"></i>
+                        <?= htmlspecialchars($user['name'] ?? '') ?>
+                    </div>
+                    <div class="form-text text-muted">
+                        <i class="bi bi-lock-fill"></i> Info Issue de votre compte (non modifiable)
+                    </div>
                 </div>
 
                 <div class="mb-4">
-                    <label class="form-label">Contact (email ou téléphone)</label>
-                    <input type="text" name="contact" class="form-control" 
-                           value="<?= htmlspecialchars($userEmail) ?>" readonly>
+                    <label class="form-label">
+                        <i class="bi bi-envelope-fill"></i> Contact (email)
+                    </label>
+                    <div class="p-3 border rounded bg-light">
+                        <i class="bi bi-at text-muted me-2"></i>
+                        <?= htmlspecialchars($userEmail) ?>
+                    </div>
+                    <div class="form-text text-muted">
+                        <i class="bi bi-lock-fill"></i> Info Issue de votre compte (non modifiable)
+                    </div>
                 </div>
 
                 <div class="row g-3 mb-4">

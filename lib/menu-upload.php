@@ -1,5 +1,5 @@
 <?php
-define('MENU_IMG_DIR', __DIR__ . '/assets/img/menu/');
+define('MENU_IMG_DIR', __DIR__ . '/../assets/img/menu/');
 
 function menu_upload_image($file): ?string {
     if (!isset($_FILES[$file]) || $_FILES[$file]['error'] !== UPLOAD_ERR_OK) {
