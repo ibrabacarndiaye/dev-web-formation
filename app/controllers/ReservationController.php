@@ -32,6 +32,7 @@ class ReservationController
         if (!$ok) return ['ok' => false, 'errors' => $errors];
 
         $record = [
+            'user_id' => $userId,
             'name'    => trim($user['name']),
             'contact' => trim($user['email']),
             'date'    => $input['date'],

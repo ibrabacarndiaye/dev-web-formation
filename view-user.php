@@ -19,11 +19,17 @@ if (!isset($_SESSION['user'])) {
 
 $user = $_SESSION['user'];
 
-// Récupérer l'email de l'utilisateur pour pré-remplissage
-$stmt = $pdo->prepare("SELECT email FROM users WHERE id = :id");
+$stmt = $pdo->prepare("SELECT id, name, email, role, created_at FROM users WHERE id = :id");
 $stmt->execute([':id' => $user['id']]);
-$userData = $stmt->fetch();
-$userEmail = $userData['email'] ?? '';
+$userData = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$userData) {
+    header("Location: logout.php");
+    exit;
+}
+
+$_SESSION['user'] = $userData;
+$userEmail = $userData['email'];
 
 require_once __DIR__ . '/app/controllers/ReservationController.php';
 
@@ -74,6 +80,9 @@ $minDate = date('Y-m-d');
             </li>
             <li class="mt-2 text-secondary small">
                 Connecté : <?= htmlspecialchars($user['name']) ?>
+            </li>
+            <li>
+                <a href="profile.php?id=<?= (int)$user['id'] ?>" class="nav-link">Mon profil</a>
             </li>
             <li>
                 <a href="logout.php" class="nav-link text-danger">Déconnexion</a>
@@ -155,7 +164,7 @@ $minDate = date('Y-m-d');
                     </label>
                     <div class="p-3 border rounded bg-light">
                         <i class="bi bi-at text-muted me-2"></i>
-                        <?= htmlspecialchars($userEmail) ?>
+                        <?= htmlspecialchars($user['email']) ?>
                     </div>
                     <div class="form-text text-muted">
                         <i class="bi bi-lock-fill"></i> Info Issue de votre compte (non modifiable)

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/app/config/database.php';
+require_once __DIR__ . '/app/src/MySqlReservationRepository.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
@@ -61,16 +62,8 @@ $stmt = $pdo->prepare("SELECT * FROM users WHERE id = :id");
 $stmt->execute([':id' => $user['id']]);
 $userData = $stmt->fetch();
 
-$userEmail = $userData['email'] ?? '';
-
-$reservations = json_decode(file_get_contents(__DIR__ . '/storage/reservations.json'), true);
-$myReservations = array_filter($reservations, fn($r) => 
-    stripos($r['contact'] ?? '', $userEmail) !== false
-);
-
-usort($myReservations, function($a, $b) {
-    return strcmp($b['date'] . $b['time'], $a['date'] . $a['time']);
-});
+$reservationsRepo = new MySqlReservationRepository();
+$myReservations = $reservationsRepo->findByUserId($user['id']);
 ?>
 <!DOCTYPE html>
 <html lang="fr">

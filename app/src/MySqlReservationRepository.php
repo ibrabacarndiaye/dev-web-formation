@@ -24,10 +24,11 @@ class MySqlReservationRepository
     {
         $pdo = DbConnection::get();
         $stmt = $pdo->prepare("
-            INSERT INTO reservations (name, contact, date, time, guests, notes, status, created_at)
-            VALUES (:name, :contact, :date, :time, :guests, :notes, :status, NOW())
+            INSERT INTO reservations (user_id, name, contact, date, time, guests, notes, status, created_at)
+            VALUES (:user_id, :name, :contact, :date, :time, :guests, :notes, :status, NOW())
         ");
         $stmt->execute([
+            'user_id' => $data['user_id'] ?? null,
             'name' => $data['name'],
             'contact' => $data['contact'],
             'date' => $data['date'],
@@ -71,6 +72,14 @@ class MySqlReservationRepository
         }
         $stmt = $pdo->prepare("SELECT * FROM reservations WHERE status = ? ORDER BY id DESC");
         $stmt->execute([$status]);
+        return $stmt->fetchAll();
+    }
+
+    public function findByUserId(int $userId): array
+    {
+        $pdo = DbConnection::get();
+        $stmt = $pdo->prepare("SELECT * FROM reservations WHERE user_id = ? ORDER BY date DESC, time DESC");
+        $stmt->execute([$userId]);
         return $stmt->fetchAll();
     }
 
