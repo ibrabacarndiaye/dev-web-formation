@@ -30,10 +30,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $emailValue = $email;
 
-    $email = trim($_POST['email'] ?? '');
-    $password = $_POST['password'] ?? '';
-    $emailValue = $email;
-
     if ($email === '' || $password === '') {
         $msg = "Tous les champs sont obligatoires";
     } else {
@@ -170,10 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                         <!-- Mot de passe -->
                         <div class="mb-4">
-                            <div class="d-flex justify-content-between">
-                                <label class="form-label fw-semibold text-dark">Mot de passe</label>
-                                <a href="#" class="small text-danger text-decoration-none">Mot de passe oublié ?</a>
-                            </div>
+                            <label class="form-label fw-semibold text-dark">Mot de passe</label>
                             <div class="input-group">
                                 <span class="input-group-text">
                                     <i class="bi bi-lock text-muted"></i>
@@ -188,14 +181,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     <i class="bi bi-eye text-muted" id="toggleIcon"></i>
                                 </span>
                             </div>
-                        </div>
-
-                        <!-- Se souvenir -->
-                        <div class="form-check mb-4">
-                            <input type="checkbox" class="form-check-input" id="rememberMe">
-                            <label class="form-check-label text-muted small" for="rememberMe">
-                                Se souvenir de moi
-                            </label>
                         </div>
 
                         <button class="btn btn-danger btn-lg w-100">

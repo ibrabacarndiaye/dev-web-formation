@@ -1,0 +1,21 @@
+# Variables d'environnement / configuration locale
+.env
+app/config/config.local.php
+
+# Journaux et fichiers temporaires
+*.log
+storage/*.tmp
+
+# Systèmes d'exploitation
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs / IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Dépendances (si Composer est ajouté plus tard)
+/vendor/

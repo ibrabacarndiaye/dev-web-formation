@@ -44,11 +44,18 @@ class MySqlReservationRepository
     public function update(int $id, array $data): ?array
     {
         $pdo = DbConnection::get();
+        $allowed = ['user_id', 'name', 'contact', 'date', 'time', 'guests', 'notes', 'status'];
         $fields = [];
         $values = [];
         foreach ($data as $key => $value) {
+            if (!in_array($key, $allowed, true)) {
+                continue;
+            }
             $fields[] = "$key = :$key";
             $values[$key] = $value;
+        }
+        if (!$fields) {
+            return $this->find($id);
         }
         $values['id'] = $id;
         $sql = "UPDATE reservations SET " . implode(', ', $fields) . " WHERE id = :id";

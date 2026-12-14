@@ -1,146 +1,132 @@
-# EasyFood - Projet de Reservation Restaurant
+# EasyFood — Réservation de restaurant
 
-Projet fil rouge développé en PHP/MySQL avec gestion des rôles et espace d'administration.
+Application web de réservation de restaurant développée en **PHP / MySQL**, avec gestion des rôles (visiteur, utilisateur, administrateur), espace client et tableau de bord d'administration.
 
 ---
 
-## 🏗️ Architecture du Projet
+## ✨ Fonctionnalités
+
+- **Authentification** : inscription, connexion, déconnexion, mots de passe hachés (`password_hash` / `password_verify`).
+- **Gestion des rôles** : visiteur (accès public), utilisateur (réservations + profil), administrateur (gestion complète).
+- **Espace client** : création de réservation, validation des dates, historique dans le profil.
+- **Espace admin** : tableau de bord, recherche et filtres, CRUD réservations (statut, suppression), CRUD menu (ajout, modification, activation, image).
+- **Interface** : Bootstrap 5 responsive, validation JavaScript en temps réel, retours visuels.
+
+---
+
+## 🧱 Stack technique
+
+- PHP 8 (procédural + POO, pseudo-MVC)
+- MySQL 8 / MariaDB via **PDO** (requêtes préparées, `ATTR_EMULATE_PREPARES = false`)
+- Bootstrap 5, Bootstrap Icons, JavaScript natif
+- Stockage : MySQL (`database.sql` pour la structure et les données de démo)
+
+---
+
+## 🏗️ Architecture
 
 ```
-dev-web-formation/
 ├── app/
-│   ├── config/database.php      # Connexion PDO MySQL
+│   ├── config/database.php          # Connexion PDO unique (fonction db())
 │   ├── controllers/
 │   │   └── ReservationController.php
 │   └── src/
-│       ├── JsonRepository.php      # Gestion JSON
-│       └── ReservationRepository.php
-├── data/menu.json           # Carte du restaurant
-├── storage/reservations.json # Réservations (JSON)
-├── partials/               # Composants réutilisables
-│   ├── _head.php
-│   ├── _navbar.php
-│   ├── _footer.php
-│   └── _libjs.php
-├── index.php               # Accueil public + connexion
-├── register.php          # Inscription
-├── login.php             # Page de connexion
-├── logout.php            # Déconnexion
-├── profile.php          # Profil utilisateur
-├── view-user.php        # Réservation (espace client)
-└── view-admin.php      # Administration
+│       ├── DbConnection.php         # Façade vers db()
+│       ├── JsonRepository.php       # Ancien stockage JSON (héritage)
+│       ├── ReservationRepository.php
+│       ├── MySqlMenuRepository.php
+│       └── MySqlReservationRepository.php
+├── lib/menu-upload.php              # Upload d'images sécurisé
+├── partials/                        # Composants réutilisables (_head, _navbar, _footer)
+├── assets/img/                      # Images et uploads du menu
+├── data/menu.json                   # Carte de démonstration (héritage JSON)
+├── storage/reservations.json        # Réservations de démonstration (héritage JSON)
+├── database.sql                     # Structure + données MySQL
+├── index.php                        # Accueil public + connexion
+├── register.php / login.php / logout.php
+├── profile.php                      # Profil et historique
+├── view-user.php                    # Espace client (réservation)
+└── view-admin.php                   # Administration
 ```
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Installation
 
-**Base de données** (`app/config/database.php`) :
-- Host : `localhost`
-- Port : `3307`
-- DB : `easyfood`
-- User : `easyfood_user`
-- Pass : `easyfood123`
+1. Démarrer **Apache + MySQL** (XAMPP/WAMP/MAMP).
+2. Créer la base et importer les données :
+   ```sql
+   CREATE DATABASE easyfood CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+   puis importer `database.sql` dans phpMyAdmin.
+3. Créer un utilisateur MySQL (ou adapter la configuration) :
+   ```sql
+   CREATE USER 'easyfood_user'@'127.0.0.1' IDENTIFIED BY 'easyfood123';
+   GRANT ALL PRIVILEGES ON easyfood.* TO 'easyfood_user'@'127.0.0.1';
+   FLUSH PRIVILEGES;
+   ```
+4. Ouvrir `http://localhost/dev-web-formation/`.
 
----
+### Configuration
 
-## 👥 Comptes disponibles (base de données)
+La connexion est centralisée dans `app/config/database.php` (fonction `db()`). Les paramètres peuvent être surchargés par des variables d'environnement :
 
-| Rôle | Email | Mot de passe |
-|------|-------|--------------|
-| Admin | `admin@easyfood.com` | `Admin123!` |
-| User | `user1@gmail.com` | `user123` |
-| User | `user2@gmail.com` | `user123` |
-| User | `jean@test.com` | `Test1234` |
+| Variable  | Valeur par défaut   |
+|-----------|---------------------|
+| `DB_HOST` | `127.0.0.1`         |
+| `DB_PORT` | `3307`              |
+| `DB_NAME` | `easyfood`          |
+| `DB_USER` | `easyfood_user`     |
+| `DB_PASS` | `easyfood123` (démo) |
 
-> Pour restaurer la base : importer `database.sql` dans phpMyAdmin (port 3307)
-
----
-
-## ✅ Fonctionnalités implémentées
-
-### 1. Authentification
-- Inscription avec validation (nom, email, mot de passe)
-- Connexion sécurisée avec sessions PHP
-- Mots de passe hashés avec `password_hash()`
-- Déconnexion
-
-### 2. Gestion des rôles
-- **Visiteur** : accès public uniquement
-- **User** : réservation + profil
-- **Admin** : gestion complète (réservations + menu)
-
-### 3. Espace utilisateur
-- Formulaire de réservation
-- Validation des dates (pas de date passée)
-- Historique personnel dans le profil
-
-### 4. Espace administrateur
-- Tableau de bord (statistiques)
-- Recherche et filtres
-- CRUD réservations (statut, suppression)
-- CRUD menu (ajout, modification, activation)
-
-### 5. Sécurité
-- Pages protégées (session + rôle)
--Requêtes préparées PDO
-- Protection XSS (`htmlspecialchars`)
-- Message d'accès refusé
-
-### 6. Interface
-- Bootstrap 5 responsive
-- Validation JavaScript temps réel
-- Feedback visuel (erreurs/succès)
+> Ces identifiants correspondent à l'environnement de démonstration locale. Utilisez des variables d'environnement et des secrets dédiés en production.
 
 ---
 
-## 🚀 Lancer le projet
+## 👥 Comptes de démonstration
 
-1.Démarrer XAMPP (Apache + MySQL)
-2. Ouvrir : `http://localhost/dev-web-formation/`
+| Rôle  | Email               | Mot de passe |
+|-------|---------------------|--------------|
+| Admin | `admin@easyfood.com`| `Admin123!`  |
+| User  | `user1@gmail.com`   | `user123`    |
+| User  | `user2@gmail.com`   | `user123`    |
+| User  | `jean@test.com`     | `Test1234`   |
 
----
-
-## 📋 Déroulement démo recommandé
-
-1. **Accueil** (visiteur) → header limité
-2. **Inscription** nouveau compte
-3. **Connexion** → header user (sans admin)
-4. **Réservation** → créer une réservation
-5. **Profil** → voir historique
-6. **Test sécurité** → aller sur `/admin` → message erreur
-7. **Déconnexion**
-8. **Connexion admin** → header avec lien Admin
-9. **Admin** → voir + valider la réservation
-10. **Test final** → se déconnecter → accès refusé
+> Comptes fournis à titre de démonstration locale uniquement.
 
 ---
 
-## 🎯 Points d'évaluation
+## 🔒 Sécurité
 
-| Critère | Status |
-|--------|--------|
-| PHP objet (MVC) | ✅ Controllers, Repositories |
-| MySQL + PDO | ✅ Requêtes préparées |
-| Gestion rôles | ✅ user / admin |
-| Sécurité | ✅ Sessions, hash, XSS |
-| CRUD | ✅ Réservations + Menu |
-| Interface | ✅ Bootstrap, responsive |
-| JavaScript | ✅ Validation temps réel |
+- Requêtes préparées PDO partout, émulation désactivée.
+- Mots de passe hachés avec `password_hash()` et vérifiés avec `password_verify()`.
+- Contrôle d'accès par session et par rôle sur les pages protégées.
+- Échappement des sorties HTML (`htmlspecialchars`) contre le XSS.
+- Mises à jour SQL limitées à une **liste blanche de colonnes** (pas de concaténation de clés arbitraires).
+- Upload d'images : vérification du type réel (`getimagesize`), taille maximale (2 Mo), nom aléatoire, restriction d'exécution via `.htaccess`.
+- Erreurs de base de données journalisées côté serveur, message générique côté utilisateur.
 
----
+### Pistes d'amélioration
 
-## 📦 Fichiers demandés pour la remise
-
-- `database.sql` - Export complet de la base (structure + données)
-- `data/menu.json` - Carte du restaurant (15 plats)
-- `storage/reservations.json` - Réservations existantes (10 entrées)
-- Images dans `assets/img/` et `assets/img/menu/`
+- Ajouter des jetons **CSRF** sur les formulaires (authentification, réservation, administration).
+- Centraliser la configuration des sessions (durée, cookies) dans un bootstrap commun.
+- Ajouter des tests automatisés.
 
 ---
 
-## 📝 Notes pour le projet
+## 📋 Scénario de démonstration
 
-- Les réservations sont stockées dans `storage/reservations.json`
-- Le menu est dans `data/menu.json`
-- Les images peuvent être uploadées (dossier à créer)
+1. **Accueil** (visiteur) → navigation limitée.
+2. **Inscription** d'un nouveau compte.
+3. **Connexion** → espace utilisateur.
+4. **Réservation** → création d'une réservation.
+5. **Profil** → historique des réservations.
+6. **Accès admin refusé** pour un utilisateur standard.
+7. **Connexion admin** → tableau de bord, validation d'une réservation, gestion du menu.
+8. **Déconnexion**.
+
+---
+
+## 📄 Licence
+
+MIT — voir [LICENSE](LICENSE).
