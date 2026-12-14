@@ -1,16 +1,8 @@
 <?php
 require_once __DIR__ . '/app/config/database.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 3600,
-        'path' => '/',
-        'secure' => false,
-        'httponly' => true,
-        'samesite' => 'Lax'
-    ]);
-    session_start();
-}
+require_once __DIR__ . '/lib/csrf.php';
+start_secure_session();
 
 if (!isset($_SESSION['user'])) {
     header("Location: login.php");
@@ -35,6 +27,10 @@ require_once __DIR__ . '/app/controllers/ReservationController.php';
 
 $errorMsg = '';
 $fieldErrors = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify_or_die();
+}
 
 if (isset($_POST['create_reservation'])) {
 
@@ -142,6 +138,7 @@ $minDate = date('Y-m-d');
         <div class="col-md-10 col-lg-8">
 
             <form method="post" class="card shadow-sm p-4 border-0">
+                <?= csrf_field() ?>
 
                 <h4 class="mb-4 text-center">📅 Nouvelle réservation</h4>
 

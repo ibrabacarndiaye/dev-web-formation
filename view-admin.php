@@ -2,21 +2,17 @@
 require_once __DIR__ . '/app/config/database.php';
 require_once __DIR__ . '/lib/menu-upload.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 3600,
-        'path' => '/',
-        'secure' => false,
-        'httponly' => true,
-        'samesite' => 'Lax'
-    ]);
-    session_start();
-}
+require_once __DIR__ . '/lib/csrf.php';
+start_secure_session();
 
 if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'admin') {
     $_SESSION['error'] = "Accès réservé aux administrateurs.";
     header("Location: index.php");
     exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify_or_die();
 }
 
 require_once __DIR__ . '/app/controllers/ReservationController.php';
@@ -415,6 +411,7 @@ $menu = $menuRepo->all();
                                             <td class="align-middle">
                                                 <div class="d-flex align-items-center gap-2">
                                                     <form method="post" class="d-inline">
+                                                        <?= csrf_field() ?>
                                                         <input type="hidden" name="update_status" value="1">
                                                         <input type="hidden" name="id" value="<?= $r['id'] ?>">
                                                         <select name="status" class="form-select form-select-sm status-select" onchange="this.form.submit()">
@@ -425,6 +422,7 @@ $menu = $menuRepo->all();
                                                     </form>
 
                                                     <form method="post" class="d-inline" onsubmit="return confirm('Supprimer cette réservation ?')">
+                                                        <?= csrf_field() ?>
                                                         <input type="hidden" name="delete_reservation" value="1">
                                                         <input type="hidden" name="id" value="<?= $r['id'] ?>">
                                                         <button type="submit" class="btn btn-sm btn-outline-danger">
@@ -452,6 +450,7 @@ $menu = $menuRepo->all();
                 </div>
                 <div class="card-body">
                     <form method="post" class="row g-3" enctype="multipart/form-data">
+                        <?= csrf_field() ?>
                         <input type="hidden" name="add_dish" value="1">
                         <div class="col-md-3">
                             <label class="form-label">Nom du plat</label>
@@ -525,6 +524,7 @@ $menu = $menuRepo->all();
                                                 <i class="bi bi-pencil"></i>
                                             </button>
                                             <form method="post" class="d-inline">
+                                                <?= csrf_field() ?>
                                                 <input type="hidden" name="toggle_dish" value="1">
                                                 <input type="hidden" name="id" value="<?= $dish['id'] ?>">
                                                 <input type="hidden" name="active" value="<?= $dish['active'] ?? 1 ?>">
@@ -533,6 +533,7 @@ $menu = $menuRepo->all();
                                                 </button>
                                             </form>
                                             <form method="post" class="d-inline" onsubmit="return confirm('Supprimer ce plat ?')">
+                                                <?= csrf_field() ?>
                                                 <input type="hidden" name="delete_dish" value="1">
                                                 <input type="hidden" name="id" value="<?= $dish['id'] ?>">
                                                 <button type="submit" class="btn btn-sm btn-outline-danger">
@@ -577,6 +578,7 @@ $menu = $menuRepo->all();
     <div class="modal-dialog">
         <div class="modal-content">
             <form method="post" enctype="multipart/form-data">
+                <?= csrf_field() ?>
                 <input type="hidden" name="update_dish" value="1">
                 <input type="hidden" name="id" id="editId">
                 <div class="modal-header">

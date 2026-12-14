@@ -2,9 +2,8 @@
 require_once __DIR__ . '/app/config/database.php';
 require_once __DIR__ . '/app/src/MySqlReservationRepository.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/lib/csrf.php';
+start_secure_session();
 
 if (!isset($_SESSION['user'])) {
     header("Location: index.php");
@@ -16,6 +15,8 @@ $msg = '';
 $msgSuccess = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify_or_die();
+
     if (isset($_POST['update_profile'])) {
         $name = trim($_POST['name'] ?? '');
 
@@ -124,6 +125,7 @@ $myReservations = $reservationsRepo->findByUserId($user['id']);
                 </div>
                 <div class="card-body">
                     <form method="post">
+                        <?= csrf_field() ?>
                         <input type="hidden" name="update_profile" value="1">
 
                         <div class="row g-3">
@@ -155,6 +157,7 @@ $myReservations = $reservationsRepo->findByUserId($user['id']);
                 </div>
                 <div class="card-body">
                     <form method="post">
+                        <?= csrf_field() ?>
                         <input type="hidden" name="update_password" value="1">
 
                         <div class="row g-3">

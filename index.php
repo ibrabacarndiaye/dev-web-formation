@@ -2,15 +2,11 @@
 require_once __DIR__ . '/app/src/MySqlMenuRepository.php';
 require_once __DIR__ . '/app/config/database.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 3600,
-        'path' => '/',
-        'secure' => false,
-        'httponly' => true,
-        'samesite' => 'Lax'
-    ]);
-    session_start();
+require_once __DIR__ . '/lib/csrf.php';
+start_secure_session();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify_or_die();
 }
 
 $isLoggedIn = isset($_SESSION['user']);
@@ -34,6 +30,7 @@ if (!$isLoggedIn && $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
+            refresh_session_id();
             $_SESSION['user'] = [
                 'id' => $user['id'],
                 'name' => $user['name'],
@@ -197,6 +194,7 @@ $categoryIcons = [
                         <div class="alert alert-danger py-2"><?= htmlspecialchars($msg) ?></div>
                     <?php endif; ?>
                     <form method="post">
+                        <?= csrf_field() ?>
                         <div class="mb-3">
                             <label class="form-label text-dark">Email</label>
                             <input type="email" name="login_email" class="form-control" 

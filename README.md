@@ -36,7 +36,10 @@ Application web de réservation de restaurant développée en **PHP / MySQL**, a
 │       ├── ReservationRepository.php
 │       ├── MySqlMenuRepository.php
 │       └── MySqlReservationRepository.php
-├── lib/menu-upload.php              # Upload d'images sécurisé
+├── lib/
+│   ├── csrf.php                     # Jetons CSRF
+│   ├── menu-upload.php              # Upload d'images sécurisé
+│   └── session.php                  # Sessions et cookies sûrs
 ├── partials/                        # Composants réutilisables (_head, _navbar, _footer)
 ├── assets/img/                      # Images et uploads du menu
 ├── data/menu.json                   # Carte de démonstration (héritage JSON)
@@ -105,12 +108,13 @@ La connexion est centralisée dans `app/config/database.php` (fonction `db()`). 
 - Mises à jour SQL limitées à une **liste blanche de colonnes** (pas de concaténation de clés arbitraires).
 - Upload d'images : vérification du type réel (`getimagesize`), taille maximale (2 Mo), nom aléatoire, restriction d'exécution via `.htaccess`.
 - Erreurs de base de données journalisées côté serveur, message générique côté utilisateur.
+- Jetons **CSRF** sur tous les formulaires POST (`lib/csrf.php`).
+- Sessions centralisées et cookies sûrs (`HttpOnly`, `SameSite=Lax`, `Secure` en HTTPS), régénération de l'identifiant à la connexion.
 
 ### Pistes d'amélioration
 
-- Ajouter des jetons **CSRF** sur les formulaires (authentification, réservation, administration).
-- Centraliser la configuration des sessions (durée, cookies) dans un bootstrap commun.
-- Ajouter des tests automatisés.
+- Ajouter une limitation des tentatives de connexion (anti-bruteforce).
+- Ajouter des tests automatisés (unitaires et parcours HTTP).
 
 ---
 

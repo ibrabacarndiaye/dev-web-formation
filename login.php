@@ -1,16 +1,8 @@
 <?php
 require_once __DIR__ . '/app/config/database.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 3600,
-        'path' => '/',
-        'secure' => false,
-        'httponly' => true,
-        'samesite' => 'Lax'
-    ]);
-    session_start();
-}
+require_once __DIR__ . '/lib/csrf.php';
+start_secure_session();
 
 if (isset($_SESSION['user'])) {
     if ($_SESSION['user']['role'] === 'admin') {
@@ -25,6 +17,7 @@ $msg = '';
 $emailValue = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify_or_die();
 
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -43,6 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($user && password_verify($password, $user['password'])) {
 
+            refresh_session_id();
             $_SESSION['user'] = [
                 'id'   => $user['id'],
                 'name' => $user['name'],
@@ -147,6 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <!-- Formulaire -->
                     <form method="post" class="p-4">
+                        <?= csrf_field() ?>
 
                         <!-- Email -->
                         <div class="mb-3">

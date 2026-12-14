@@ -1,14 +1,14 @@
 <?php
 require_once __DIR__ . '/app/config/database.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/lib/csrf.php';
+start_secure_session();
 
 $msg = "";
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_verify_or_die();
 
     $name     = trim($_POST['name'] ?? '');
     $email    = trim($_POST['email'] ?? '');
@@ -135,6 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <!-- Formulaire -->
                     <form method="post" class="p-4" id="registerForm" novalidate>
+                        <?= csrf_field() ?>
 
                         <!-- Nom -->
                         <div class="mb-3">
